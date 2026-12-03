@@ -13,6 +13,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
+import com.google.android.material.bottomnavigation.BottomNavigationView
 
 class UserInformation : AppCompatActivity() {
     private val auth = FirebaseAuth.getInstance()
@@ -71,7 +72,39 @@ class UserInformation : AppCompatActivity() {
             finish()
         }
 
+        val bottomNavigation = findViewById<BottomNavigationView>(R.id.bottomNavigation)
+
+        bottomNavigation.selectedItemId = R.id.nav_profile
+
+        bottomNavigation.setOnItemSelectedListener { item ->
+            when (item.itemId) {
+
+                R.id.nav_home -> {
+                    startActivity(Intent(this, home::class.java))
+                    finish()
+                    true
+                }
+
+                R.id.nav_menu -> {
+                    startActivity(Intent(this, menu::class.java))
+                    finish()
+                    true
+                }
+
+                R.id.nav_points -> {
+                    startActivity(Intent(this, redeem_points::class.java))
+                    finish()
+                    true
+                }
+
+                R.id.nav_profile -> true
+
+                else -> false
+            }
+        }
+
     }
+
 
     // Retrieve user information from Firestore
     private fun loadUserInfo(
@@ -206,9 +239,8 @@ class UserInformation : AppCompatActivity() {
         }
 
         dialog.show()
+
+
     }
-
-
-
 
 }
