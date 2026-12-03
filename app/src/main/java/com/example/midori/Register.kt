@@ -1,20 +1,158 @@
 package com.example.midori
 
+import android.content.Intent
 import android.os.Bundle
+import android.widget.Button
+import android.widget.EditText
+import android.widget.Toast
+import android.widget.ImageButton
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.FirebaseFirestore
 
 class Register : AppCompatActivity() {
+    // Initialize Firebase Authentication
+    private val auth = FirebaseAuth.getInstance()
+    private val db = FirebaseFirestore.getInstance()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
         setContentView(R.layout.activity_register)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
+
+        //3rd added
+        val etFirstName = findViewById<EditText>(R.id.etFirstNameInput)
+        val etLastName = findViewById<EditText>(R.id.etLastNameInput)
+        val etBirthday = findViewById<EditText>(R.id.etBirthdayInputRg)
+        val etTelephone = findViewById<EditText>(R.id.etPhoneNumberInputRg)
+
+        val etEmailInputRg = findViewById<EditText>(R.id.etEmailInputRg)
+        val etPasswdInputRg = findViewById<EditText>(R.id.etPasswdInputRg)
+        val etPasswdInputConfirm = findViewById<EditText>(R.id.etPasswdInputConfirm)
+        val btnCreateAccRg = findViewById<Button>(R.id.btnCreateAccRg)
+        val btnLoginRg = findViewById<ImageButton>(R.id.btnArrow)
+
+        btnCreateAccRg.setOnClickListener {
+
+            //3rd added
+            val firstName = etFirstName.text.toString().trim()
+            val lastName = etLastName.text.toString().trim()
+            val birthday = etBirthday.text.toString().trim()
+            val telephone = etTelephone.text.toString().trim()
+
+            val email = etEmailInputRg.text.toString().trim()
+            val password = etPasswdInputRg.text.toString()
+            val confirmPassword = etPasswdInputConfirm.text.toString()
+
+            // Check if fields are empty
+            if (
+                firstName.isEmpty() ||
+                lastName.isEmpty() ||
+                birthday.isEmpty() ||
+                telephone.isEmpty() ||
+                email.isEmpty() ||
+                password.isEmpty() ||
+                confirmPassword.isEmpty()) {
+                Toast.makeText(
+                    this,
+                    "Please fill in all fields",
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
+
+            // Check if passwords match
+            else if (password != confirmPassword) {
+
+                Toast.makeText(
+                    this,
+                    "Passwords do not match",
+                    Toast.LENGTH_SHORT
+                ).show()
+
+            }
+
+            // Check password length
+            else if (password.length < 8) {
+
+                Toast.makeText(
+                    this,
+                    "Password must be at least 8 characters",
+                    Toast.LENGTH_SHORT
+                ).show()
+
+            }
+
+            else {
+
+                // Create Firebase account
+                auth.createUserWithEmailAndPassword(email, password)
+                    .addOnCompleteListener(this) { task ->
+
+                        if (task.isSuccessful) {
+
+                            // Get the newly created user's UID
+                            val user = auth.currentUser
+                            if (user != null) {
+
+                                val userData = hashMapOf(
+                                    "firstName" to firstName,
+                                    "lastName" to lastName,
+                                    "birthday" to birthday,
+                                    "telephoneNumber" to telephone
+                                )
+
+                                // Save user information to Firestore
+                                db.collection("users")
+                                    .document(user.uid)
+                                    .set(userData)
+                                    .addOnSuccessListener {
+                                        Toast.makeText(
+                                            this,
+                                            "Registration Successful!",
+                                            Toast.LENGTH_SHORT
+                                        ).show()
+
+                                        startActivity(Intent(this, MainActivity::class.java))
+                                        finish()
+                                    }
+                                    .addOnFailureListener { exception ->
+                                        Toast.makeText(
+                                            this,
+                                            "Account created, but profile saving failed: ${exception.message}",
+                                            Toast.LENGTH_LONG
+                                        ).show()
+                                    }
+
+                            } else {
+                                val exception = task.exception
+                                val message = exception?.message ?: "Registration failed"
+                                val userFriendlyMessage = if (message.contains(
+                                        "CONFIGURATION_NOT_FOUND",
+                                        ignoreCase = true
+                                    )
+                                ) {
+                                    "Email/Password sign-in is not enabled in Firebase Console. Please enable it in Authentication > Sign-in method."
+                                } else {
+                                    message
+                                }
+                                Toast.makeText(
+                                    this,
+                                    userFriendlyMessage,
+                                    Toast.LENGTH_LONG
+                                ).show()
+                            }
+                        }
+                    }
+            }
         }
+
+        btnLoginRg.setOnClickListener {
+            val intent = Intent(this, MainActivity::class.java)
+            startActivity(intent)
+            finish()
+        }
+
     }
 }
