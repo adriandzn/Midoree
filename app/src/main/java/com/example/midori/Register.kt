@@ -22,7 +22,6 @@ class Register : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_register)
 
-        //3rd added
         val etFirstName = findViewById<EditText>(R.id.etFirstNameInput)
         val etLastName = findViewById<EditText>(R.id.etLastNameInput)
         val etBirthday = findViewById<EditText>(R.id.etBirthdayInputRg)
@@ -36,12 +35,10 @@ class Register : AppCompatActivity() {
 
         btnCreateAccRg.setOnClickListener {
 
-            //3rd added
             val firstName = etFirstName.text.toString().trim()
             val lastName = etLastName.text.toString().trim()
             val birthday = etBirthday.text.toString().trim()
             val telephone = etTelephone.text.toString().trim()
-
             val email = etEmailInputRg.text.toString().trim()
             val password = etPasswdInputRg.text.toString()
             val confirmPassword = etPasswdInputConfirm.text.toString()
