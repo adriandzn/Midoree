@@ -1,0 +1,302 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/gradient_background"
+    android:orientation="vertical"
+    tools:context=".checkout">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="10dp"
+        android:gravity="center_vertical">
+
+        <ImageButton
+            android:id="@+id/btnArrow"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:src="@drawable/baseline_arrow_back_24"
+            android:background="@android:color/transparent"
+            android:contentDescription="Open options"
+            />
+
+        <TextView
+            android:id="@+id/tvCheckout"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Checkout"
+
+            android:textSize="25sp"
+            android:textColor="#FFFFFF"
+            />
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="2dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginBottom="10dp"
+        android:background="#FFFFFF" />
+
+    <TextView
+        android:id="@+id/tvYourOrder"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="20dp"
+        android:fontFamily="@font/kaushan_script"
+        android:text="Your Order"
+        android:textColor="#FFFFFF"
+        android:textSize="30sp"
+        android:textStyle="italic" />
+
+    <LinearLayout
+        android:orientation="horizontal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <TextView
+            android:id="@+id/tvOrder1"
+            android:layout_width="275dp"
+            android:layout_height="wrap_content"
+            android:text="1 × Matcha latte"
+            android:textColor="#FFFFFF"
+            android:layout_marginStart="30sp"
+            android:layout_marginTop="10dp"
+            android:textStyle="bold"/>
+
+        <TextView
+            android:id="@+id/tvOrderPrice1"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="₱0.00"
+            android:textColor="#FFFFFF"
+            android:layout_marginTop="10dp" />
+
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tvOrderDetails1"
+        android:layout_width="300dp"
+        android:layout_height="wrap_content"
+        android:text="Regular • 50% sugar • Regular ice • Oat milk"
+        android:textColor="#FFCAD9"
+        android:layout_marginStart="30sp"
+        android:layout_marginTop="10dp" />
+
+    <LinearLayout
+        android:orientation="horizontal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <TextView
+            android:id="@+id/tvOrder2"
+            android:layout_width="275dp"
+            android:layout_height="wrap_content"
+            android:text="1 × Strawberry matcha"
+            android:textColor="#FFFFFF"
+            android:layout_marginStart="30sp"
+            android:layout_marginTop="10dp"
+            android:textStyle="bold"/>
+
+        <TextView
+            android:id="@+id/tvOrderPrice2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="₱0.00"
+            android:textColor="#FFFFFF"
+            android:layout_marginTop="10dp" />
+
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tvOrderDetails2"
+        android:layout_width="300dp"
+        android:layout_height="wrap_content"
+        android:text="Regular • 100% sugar • Regular ice • Fresh milk"
+        android:textColor="#FFCAD9"
+        android:layout_marginStart="30sp"
+        android:layout_marginTop="10dp" />
+
+    <LinearLayout
+        android:orientation="horizontal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <TextView
+            android:id="@+id/tvOrder3"
+            android:layout_width="275dp"
+            android:layout_height="wrap_content"
+            android:text="Butter Croisant"
+            android:textColor="#FFFFFF"
+            android:layout_marginStart="30sp"
+            android:layout_marginTop="10dp"
+            android:textStyle="bold"/>
+
+        <TextView
+            android:id="@+id/tvOrderPrice3"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="₱0.00"
+            android:textColor="#FFFFFF"
+            android:layout_marginTop="10dp" />
+
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="2dp"
+        android:layout_marginVertical="10dp"
+        android:layout_marginHorizontal="15dp"
+        android:background="#FFFFFF" />
+
+    <LinearLayout
+        android:orientation="horizontal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <TextView
+            android:id="@+id/tvTotalTxt"
+            android:layout_width="275dp"
+            android:layout_height="wrap_content"
+            android:text="Total To Pay"
+            android:textColor="#FFCAD9"
+            android:layout_marginStart="30sp"
+            android:layout_marginTop="10dp"
+            android:textStyle="bold"/>
+
+        <TextView
+            android:id="@+id/tvTotal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="₱0.00"
+            android:textColor="#FFFFFF"
+            android:layout_marginTop="10dp" />
+
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tvPayment"
+        android:layout_width="275dp"
+        android:layout_height="wrap_content"
+        android:text="Payment"
+        android:textColor="#FFFFFF"
+        android:layout_marginStart="30sp"
+        android:layout_marginTop="30dp"
+        android:layout_marginBottom="10dp"
+        android:textStyle="bold"/>
+
+
+
+    <LinearLayout
+        android:id="@+id/llOnlineWalletContainer"
+        android:orientation="horizontal"
+        android:layout_width="375dp"
+        android:layout_gravity="center"
+        android:layout_height="wrap_content"
+        android:background="@drawable/menu_bg"
+        android:padding="12dp">
+
+        <RadioButton
+            android:id="@+id/rbOnlineWallet"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            />
+
+        <LinearLayout
+            android:orientation="vertical"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <TextView
+                android:id="@+id/tvOnlineWalletTxt"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Online Wallet"
+                android:textStyle="bold"/>
+
+            <TextView
+                android:id="@+id/tvOnlineWalletOptions"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Gcash, Maya, or Maribank"
+                android:textColor="#496B45"/>
+        </LinearLayout>
+
+
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/llCardPaymentContainer"
+        android:orientation="horizontal"
+        android:layout_width="375dp"
+        android:layout_gravity="center"
+        android:layout_height="wrap_content"
+        android:background="@drawable/menu_bg"
+        android:padding="12dp"
+        android:layout_marginTop="10dp">
+
+        <RadioButton
+            android:id="@+id/rbCardPayment"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            />
+
+        <LinearLayout
+            android:orientation="vertical"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <TextView
+                android:id="@+id/tvCardPaymentTxt"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Card"
+                android:textStyle="bold"/>
+
+            <TextView
+                android:id="@+id/tvCardPaymentOptions"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Visa, MasterCard, or JCB"
+                android:textColor="#496B45"/>
+        </LinearLayout>
+
+
+
+    </LinearLayout>
+
+    <Button
+        android:id="@+id/btnPlaceOrder"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginHorizontal="20dp"
+        android:text="Place order · ₱330.00"
+        android:textColor="#2C412A"
+        android:backgroundTint="#FFCAD9"
+        />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottomNavigation"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:menu="@menu/bottom_nav_menu"
+        app:labelVisibilityMode="labeled"
+        app:backgroundTint="#263B24"
+        app:itemIconTint="#FFFFFF"
+        app:itemTextColor="#FFFFFF"
+        app:itemRippleColor="#F5B1C0"/>
+
+</LinearLayout>

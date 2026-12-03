@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/gradient_background"
+
+    android:orientation="vertical"
+    tools:context=".order_history">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="10dp"
+        android:gravity="center_vertical">
+
+        <ImageButton
+            android:id="@+id/btnArrow"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:src="@drawable/baseline_arrow_back_24"
+            android:background="@android:color/transparent"
+            android:contentDescription="Open options"
+            />
+
+        <TextView
+            android:id="@+id/tvViewOrderHistoryOD"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="View Order History"
+
+            android:textSize="25sp"
+            android:textColor="#FFFFFF"
+            />
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="2dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginBottom="10dp"
+        android:background="#FFFFFF" />
+
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_width="375dp"
+        android:layout_gravity="center"
+        android:padding="15dp"
+        android:layout_margin="10dp"
+        android:layout_height="wrap_content"
+        android:background="@drawable/menu_bg">
+
+        <TextView
+            android:id="@+id/tvOrderNumberOH"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="#MH1041"
+            android:layout_marginBottom="5dp"
+            android:textStyle="bold"
+            android:textColor="#496B45"/>
+
+        <TextView
+            android:id="@+id/tvOrderDateOH"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="5dp"
+            android:text="October 12, 2026"/>
+
+        <TextView
+            android:id="@+id/tvOrderItemOH"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="1 × Matcha cookie"/>
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottomNavigation"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:menu="@menu/bottom_nav_menu"
+        app:labelVisibilityMode="labeled"
+        app:backgroundTint="#263B24"
+        app:itemIconTint="#FFFFFF"
+        app:itemTextColor="#FFFFFF"
+        app:itemRippleColor="#F5B1C0"/>
+
+
+</LinearLayout>
