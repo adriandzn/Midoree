@@ -48,7 +48,7 @@ class MainActivity : AppCompatActivity() {
                                 Toast.LENGTH_SHORT
                             ).show()
 
-                            val intent = Intent(this, MainActivity::class.java)
+                            val intent = Intent(this, home::class.java)
                             startActivity(intent)
 
                             finish()
