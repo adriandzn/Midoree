@@ -15,6 +15,7 @@
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:padding="10dp"
+        android:layout_marginTop="15dp"
         android:gravity="center_vertical">
 
         <ImageButton
@@ -31,7 +32,6 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="View Order History"
-
             android:textSize="25sp"
             android:textColor="#FFFFFF"
             />

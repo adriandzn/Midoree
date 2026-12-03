@@ -14,6 +14,7 @@
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:gravity="center_vertical"
+        android:layout_marginTop="15dp"
         android:padding="10dp">
 
         <ImageButton
@@ -72,6 +73,7 @@
         android:textColorHint="#FFFFFF"
         android:background="@drawable/edit_text_transparent"
         android:inputType="textPersonName"
+        android:textColor="#FFFFFF"
         />
 
     <TextView
@@ -92,6 +94,7 @@
         android:textColorHint="#FFFFFF"
         android:background="@drawable/edit_text_transparent"
         android:inputType="textPersonName"
+        android:textColor="#FFFFFF"
         />
 
     <TextView
@@ -112,6 +115,7 @@
         android:textColorHint="#FFFFFF"
         android:background="@drawable/edit_text_transparent"
         android:inputType="textEmailAddress"
+        android:textColor="#FFFFFF"
         />
 
     <TextView
@@ -132,6 +136,7 @@
         android:textColorHint="#FFFFFF"
         android:background="@drawable/edit_text_transparent"
         android:inputType="textPassword"
+        android:textColor="#FFFFFF"
         />
 
     <TextView
@@ -152,6 +157,7 @@
         android:textColorHint="#FFFFFF"
         android:background="@drawable/edit_text_transparent"
         android:inputType="textPassword"
+        android:textColor="#FFFFFF"
         />
 
     <TextView
@@ -172,6 +178,7 @@
         android:textColorHint="#FFFFFF"
         android:background="@drawable/edit_text_transparent"
         android:inputType="phone"
+        android:textColor="#FFFFFF"
         />
 
     <TextView
@@ -192,6 +199,7 @@
         android:textColorHint="#FFFFFF"
         android:background="@drawable/edit_text_transparent"
         android:inputType="date"
+        android:textColor="#FFFFFF"
         />
 
     <TextView

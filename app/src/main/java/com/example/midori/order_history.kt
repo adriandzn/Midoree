@@ -6,19 +6,25 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import android.widget.ImageButton
 import com.google.android.material.bottomnavigation.BottomNavigationView
 
 class order_history : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
         setContentView(R.layout.activity_order_history)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
+
+
+        // Back Button
+        val btnArrow = findViewById<ImageButton>(R.id.btnArrow)
+
+        btnArrow.setOnClickListener {
+            startActivity(Intent(this, UserInformation::class.java))
+            finish()
         }
 
+
+        // Nav Bar
         val bottomNavigation = findViewById<BottomNavigationView>(R.id.bottomNavigation)
 
         bottomNavigation.selectedItemId = R.id.nav_profile
@@ -44,7 +50,11 @@ class order_history : AppCompatActivity() {
                     true
                 }
 
-                R.id.nav_profile -> true
+                R.id.nav_profile -> {
+                    startActivity(Intent(this, UserInformation::class.java))
+                    finish()
+                    true
+                }
 
                 else -> false
             }

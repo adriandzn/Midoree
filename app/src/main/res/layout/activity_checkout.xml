@@ -14,6 +14,7 @@
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:padding="10dp"
+        android:layout_marginTop="15dp"
         android:gravity="center_vertical">
 
         <ImageButton

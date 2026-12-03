@@ -33,6 +33,7 @@ class UserInformation : AppCompatActivity() {
         val btnEdit = findViewById<Button>(R.id.btnEdit)
         val btnDelete = findViewById<Button>(R.id.btnDelete)
         val btnLogoutUI = findViewById<Button>(R.id.btnLogOutUI)
+        val btnViewOrderHistory = findViewById<Button>(R.id.btnViewOrderHistory)
 
         // Checks if an authenticated user is logged in
         if (auth.currentUser == null) {
@@ -72,6 +73,15 @@ class UserInformation : AppCompatActivity() {
             finish()
         }
 
+
+        // Order History
+        btnViewOrderHistory.setOnClickListener {
+            startActivity(Intent(this, order_history::class.java))
+            finish()
+        }
+
+
+        // Nav Bar
         val bottomNavigation = findViewById<BottomNavigationView>(R.id.bottomNavigation)
 
         bottomNavigation.selectedItemId = R.id.nav_profile
