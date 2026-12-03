@@ -10,28 +10,22 @@
     tools:context=".UserInformation">
 
 
-
     <LinearLayout
-        android:orientation="horizontal"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:orientation="horizontal"
         android:padding="10dp">
 
         <TextView
             android:id="@+id/tvUserInfo"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="User Information"
             android:layout_margin="10dp"
-            android:textSize="20sp"
-            android:textColor="#FFFFFF"/>
+            android:text="User Information"
+            android:textColor="#FFFFFF"
+            android:textSize="20sp" />
 
     </LinearLayout>
-
-
-
-
-
 
 
     <View
@@ -54,167 +48,167 @@
         android:textStyle="italic" />
 
     <LinearLayout
-        android:orientation="horizontal"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
 
         <TextView
             android:id="@+id/tvFirsNameTxtUI"
             android:layout_width="200dp"
             android:layout_height="wrap_content"
-            android:text="First Name"
-            android:layout_marginTop="20dp"
             android:layout_marginStart="20dp"
-            android:textSize="20sp"
-            android:textColor="#FFFFFF"/>
+            android:layout_marginTop="20dp"
+            android:text="First Name"
+            android:textColor="#FFFFFF"
+            android:textSize="20sp" />
 
         <TextView
             android:id="@+id/tvFirstName"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="User"
             android:layout_marginTop="20dp"
+            android:text="User"
 
-            android:textSize="20sp"
-            android:textColor="#FFFFFF"/>
+            android:textColor="#FFFFFF"
+            android:textSize="20sp" />
 
     </LinearLayout>
 
     <LinearLayout
-        android:orientation="horizontal"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
 
         <TextView
             android:id="@+id/tvLastNameTxtUI"
             android:layout_width="200dp"
             android:layout_height="wrap_content"
-            android:text="Last Name"
-            android:layout_marginTop="20dp"
             android:layout_marginStart="20dp"
-            android:textSize="20sp"
-            android:textColor="#FFFFFF"/>
+            android:layout_marginTop="20dp"
+            android:text="Last Name"
+            android:textColor="#FFFFFF"
+            android:textSize="20sp" />
 
         <TextView
             android:id="@+id/tvLastName"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="User"
             android:layout_marginTop="20dp"
-            android:textSize="20sp"
-            android:textColor="#FFFFFF"/>
+            android:text="User"
+            android:textColor="#FFFFFF"
+            android:textSize="20sp" />
 
     </LinearLayout>
 
     <LinearLayout
-        android:orientation="horizontal"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
 
         <TextView
             android:id="@+id/tvEmailTxtUI"
             android:layout_width="200dp"
             android:layout_height="wrap_content"
-            android:text="Email"
-            android:layout_marginTop="20dp"
             android:layout_marginStart="20dp"
-            android:textSize="20sp"
-            android:textColor="#FFFFFF"/>
+            android:layout_marginTop="20dp"
+            android:text="Email"
+            android:textColor="#FFFFFF"
+            android:textSize="20sp" />
 
         <TextView
             android:id="@+id/tvEmail"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="User"
             android:layout_marginTop="20dp"
+            android:text="User"
 
-            android:textSize="20sp"
-            android:textColor="#FFFFFF"/>
+            android:textColor="#FFFFFF"
+            android:textSize="20sp" />
 
     </LinearLayout>
 
     <LinearLayout
-        android:orientation="horizontal"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
 
         <TextView
             android:id="@+id/tvPhoneNumberTxtUI"
             android:layout_width="200dp"
             android:layout_height="wrap_content"
-            android:text="Phone Number"
-            android:layout_marginTop="20dp"
             android:layout_marginStart="20dp"
-            android:textSize="20sp"
-            android:textColor="#FFFFFF"/>
+            android:layout_marginTop="20dp"
+            android:text="Phone Number"
+            android:textColor="#FFFFFF"
+            android:textSize="20sp" />
 
         <TextView
             android:id="@+id/tvNumber"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="User"
             android:layout_marginTop="20dp"
-            android:textSize="20sp"
-            android:textColor="#FFFFFF"/>
+            android:text="User"
+            android:textColor="#FFFFFF"
+            android:textSize="20sp" />
 
     </LinearLayout>
+
     <LinearLayout
-        android:orientation="horizontal"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
 
         <TextView
             android:id="@+id/tvDateOfBirthTxtUI"
             android:layout_width="200dp"
             android:layout_height="wrap_content"
-            android:text="Date of Birth"
-            android:layout_marginTop="20dp"
             android:layout_marginStart="20dp"
-            android:textSize="20sp"
-            android:textColor="#FFFFFF"/>
+            android:layout_marginTop="20dp"
+            android:text="Date of Birth"
+            android:textColor="#FFFFFF"
+            android:textSize="20sp" />
 
         <TextView
             android:id="@+id/tvDateOfBirth"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="User"
             android:layout_marginTop="20dp"
+            android:text="User"
 
-            android:textSize="20sp"
-            android:textColor="#FFFFFF"/>
+            android:textColor="#FFFFFF"
+            android:textSize="20sp" />
 
     </LinearLayout>
+
     <Button
         android:id="@+id/btnEdit"
         android:layout_width="wrap_content"
         android:layout_height="50dp"
         android:layout_margin="20dp"
-        android:text="Edit"
-        android:drawableStart="@drawable/baseline_edit_24"
-        android:textColor="#2C412A"
         android:backgroundTint="#FFFFFF"
-        />
+        android:drawableStart="@drawable/baseline_edit_24"
+        android:text="Edit User Information"
+        android:textColor="#2C412A" />
 
     <TextView
         android:id="@+id/tvHistory"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Order History"
-        android:layout_marginTop="20dp"
         android:layout_marginStart="20dp"
-        android:textSize="20sp"
-        android:textColor="#FFFFFF"/>
+        android:layout_marginTop="20dp"
+        android:text="Order History"
+        android:textColor="#FFFFFF"
+        android:textSize="20sp" />
 
     <Button
         android:id="@+id/btnViewOrderHistory"
         android:layout_width="match_parent"
         android:layout_height="50dp"
-        android:layout_marginTop="10dp"
         android:layout_marginHorizontal="20dp"
-        android:text="View Order History"
-        android:textColor="#2C412A"
+        android:layout_marginTop="10dp"
         android:backgroundTint="#FFCAD9"
-        />
+        android:text="View Order History"
+        android:textColor="#2C412A" />
 
     <Button
         android:id="@+id/btnLogOutUI"
@@ -222,10 +216,21 @@
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="20dp"
         android:layout_marginTop="40dp"
-        app:backgroundTint="@null"
         android:text="LOG OUT"
-        android:textColor="#FFFFFF"
-        android:background="@drawable/transparent_button" />
+        android:textColor="#2C412A"
+        android:backgroundTint="#FFFFFF" />
+
+    <Button
+        android:id="@+id/btnDelete"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="40dp"
+        android:background="@drawable/transparent_button2"
+        android:text="Delete Account"
+        android:textColor="#B61A1A"
+        app:backgroundTint="@null" />
 
     <View
         android:layout_width="match_parent"
@@ -236,11 +241,11 @@
         android:id="@+id/bottomNavigation"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:menu="@menu/bottom_nav_menu"
-        app:labelVisibilityMode="labeled"
         app:backgroundTint="#263B24"
         app:itemIconTint="#FFFFFF"
+        app:itemRippleColor="#F5B1C0"
         app:itemTextColor="#FFFFFF"
-        app:itemRippleColor="#F5B1C0"/>
+        app:labelVisibilityMode="labeled"
+        app:menu="@menu/bottom_nav_menu" />
 
 </LinearLayout>

@@ -1,20 +1,214 @@
 package com.example.midori
 
+import android.app.Dialog
+import android.content.Intent
 import android.os.Bundle
+import android.widget.Button
+import android.widget.EditText
+import android.widget.TextView
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.FirebaseFirestore
 
 class UserInformation : AppCompatActivity() {
+    private val auth = FirebaseAuth.getInstance()
+    private val db = FirebaseFirestore.getInstance()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
         setContentView(R.layout.activity_user_information)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
+
+        val tvUserTitle = findViewById<TextView>(R.id.tvUserTitle)
+        val tvFirstName = findViewById<TextView>(R.id.tvFirstName)
+        val tvLastName = findViewById<TextView>(R.id.tvLastName)
+        val tvEmail = findViewById<TextView>(R.id.tvEmail)
+        val tvBirthday = findViewById<TextView>(R.id.tvDateOfBirth)
+        val tvTelephone = findViewById<TextView>(R.id.tvNumber)
+
+        val btnEdit = findViewById<Button>(R.id.btnEdit)
+        val btnDelete = findViewById<Button>(R.id.btnDelete)
+        val btnLogoutUI = findViewById<Button>(R.id.btnLogOutUI)
+
+        // Checks if an authenticated user is logged in
+        if (auth.currentUser == null) {
+            startActivity(Intent(this, MainActivity::class.java))
+            finish()
+            return
         }
+
+        val user = auth.currentUser
+
+        // Retrieve user information
+        tvEmail.text = user?.email
+        loadUserInfo(tvFirstName, tvLastName, tvBirthday, tvTelephone, tvUserTitle)
+
+        // Edit user information
+        btnEdit.setOnClickListener {
+            showEditDialog(tvFirstName, tvLastName, tvBirthday, tvTelephone, tvUserTitle)
+        }
+
+        //Delete user account
+        btnDelete.setOnClickListener {
+            showDeleteDialog()
+        }
+
+        btnLogoutUI.setOnClickListener {
+            // Sign out the user from Firebase
+            auth.signOut()
+
+            Toast.makeText(
+                this,
+                "Logged out successfully!",
+                Toast.LENGTH_SHORT
+            ).show()
+
+            val intent = Intent(this, MainActivity::class.java)
+            startActivity(intent)
+            finish()
+        }
+
     }
+
+    // Retrieve user information from Firestore
+    private fun loadUserInfo(
+        tvFirstName: TextView,
+        tvLastName: TextView,
+        tvBirthday: TextView,
+        tvTelephone: TextView,
+        tvUserTitle: TextView
+    ) {
+
+        val userId = auth.currentUser!!.uid
+
+        db.collection("users")
+            .document(userId)
+            .get()
+            .addOnSuccessListener { document ->
+
+                if (document.exists()) {
+                    val firstName = document.getString("firstName") ?: ""
+                    val lastName = document.getString("lastName") ?: ""
+                    tvFirstName.text = firstName
+                    tvLastName.text = lastName
+                    tvBirthday.text = "${document.getString("birthday") ?: ""}"
+                    tvTelephone.text = "${document.getString("telephoneNumber") ?: ""}"
+                    tvUserTitle.text = "Hi, $firstName $lastName"
+                } else {
+                    Toast.makeText(this, "User information not found", Toast.LENGTH_SHORT).show()
+                }
+            }
+    }
+
+    // Display custom editing dialog
+    private fun showEditDialog(
+        tvFirstName: TextView,
+        tvLastName: TextView,
+        tvBirthday: TextView,
+        tvTelephone: TextView,
+        tvUserTitle: TextView
+    ) {
+
+        // Create dialog
+        val dialog = Dialog(this)
+
+        // Load XML layout
+        dialog.setContentView(R.layout.dialog_edit_user)
+
+        // Connect dialog components
+        val etFirstName = dialog.findViewById<EditText>(R.id.etFirstName)
+        val etLastName = dialog.findViewById<EditText>(R.id.etLastName)
+        val etBirthday = dialog.findViewById<EditText>(R.id.etBirthday)
+        val etTelephone = dialog.findViewById<EditText>(R.id.etTelephone)
+
+        val btnSave = dialog.findViewById<Button>(R.id.btnSave)
+        val btnCancel = dialog.findViewById<Button>(R.id.btnCancel)
+
+        // Display current user information
+        etFirstName.setText(tvFirstName.text.toString())
+        etLastName.setText(tvLastName.text.toString())
+        etBirthday.setText(tvBirthday.text.toString())
+        etTelephone.setText(tvTelephone.text.toString())
+
+        btnSave.setOnClickListener {
+
+            val firstName = etFirstName.text.toString().trim()
+            val lastName = etLastName.text.toString().trim()
+            val birthday = etBirthday.text.toString().trim()
+            val telephone = etTelephone.text.toString().trim()
+
+            // Store updated information
+            val userData = hashMapOf<String, Any>(
+                "firstName" to firstName,
+                "lastName" to lastName,
+                "birthday" to birthday,
+                "telephoneNumber" to telephone
+            )
+
+            // Update Firestore
+            db.collection("users")
+                .document(auth.currentUser!!.uid)
+                .update(userData)
+                .addOnSuccessListener {
+                    Toast.makeText(this, "Information updated!", Toast.LENGTH_SHORT).show()
+                    loadUserInfo(tvFirstName, tvLastName, tvBirthday, tvTelephone, tvUserTitle)
+                    dialog.dismiss()
+                }
+        }
+
+        // Cancel button
+        btnCancel.setOnClickListener {
+            dialog.dismiss()
+        }
+
+        // Display dialog
+        dialog.show()
+    }
+
+
+    // Display custom delete confirmation dialog
+    private fun showDeleteDialog() {
+
+        // Create dialog
+        val dialog = Dialog(this)
+
+        // Load XML layout
+        dialog.setContentView(R.layout.dialog_delete_user)
+
+        val btnConfirm = dialog.findViewById<Button>(R.id.btnConfirmDelete)
+        val btnCancel = dialog.findViewById<Button>(R.id.btnCancelDelete)
+
+        // Confirm deletion
+        btnConfirm.setOnClickListener {
+
+            val user = auth.currentUser!!
+
+            // Delete Firestore document
+            db.collection("users").document(user.uid)
+                .delete()
+                .addOnSuccessListener {
+
+                    // Delete Firebase Authentication account
+                    user.delete()
+                        .addOnSuccessListener {
+                            Toast.makeText(this, "Account deleted!", Toast.LENGTH_SHORT).show()
+                            startActivity(Intent(this, MainActivity::class.java))
+                            finish()
+                        }
+                }
+        }
+
+        btnCancel.setOnClickListener {
+            dialog.dismiss()
+        }
+
+        dialog.show()
+    }
+
+
+
+
 }
