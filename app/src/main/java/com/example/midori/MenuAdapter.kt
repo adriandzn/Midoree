@@ -33,11 +33,11 @@ class MenuAdapter(
         holder.tvItemDescription.text = item.description
 
         // Format price
-        val price = item.priceAsDouble
+        val price = item.basePrice
         val priceStr = if (price % 1.0 == 0.0) {
             "₱ ${price.toInt()}.00"
         } else {
-            "₱ $price"
+            "₱ ${"%.2f".format(price)}"
         }
         holder.tvItemPrice.text = priceStr
 
@@ -47,9 +47,10 @@ class MenuAdapter(
         if (imageResId != 0) {
             holder.ivItemImage.setImageResource(imageResId)
         } else {
-            holder.ivItemImage.setImageResource(R.drawable.matcha_latte) // fallback
+            holder.ivItemImage.setImageResource(R.drawable.matcha_latte) // when nothing is retrieved
         }
 
+        // When menu item is clicked
         holder.itemView.setOnClickListener {
             onItemClick(item)
         }

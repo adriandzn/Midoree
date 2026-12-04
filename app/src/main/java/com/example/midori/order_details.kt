@@ -46,11 +46,12 @@ class order_details : AppCompatActivity() {
 
             tvProductNameOD.text = menuItem.foodName
 
-            val price = menuItem.priceAsDouble
+            // Format price
+            val price = menuItem.basePrice
             val priceStr = if (price % 1.0 == 0.0) {
                 "₱ ${price.toInt()}.00"
             } else {
-                "₱ $price"
+                "₱ ${"%.2f".format(price)}"
             }
             tvProductPriceOD.text = priceStr
             btnAddBagMenu.text = "Add to Bag · $priceStr"
@@ -60,42 +61,6 @@ class order_details : AppCompatActivity() {
                 ivProductPhotoOD.setImageResource(imageResId)
             } else {
                 ivProductPhotoOD.setImageResource(R.drawable.matcha_latte)
-            }
-        }
-
-        // NavBar
-        val bottomNavigation = findViewById<BottomNavigationView>(R.id.bottomNavigation)
-
-        bottomNavigation.selectedItemId = R.id.nav_menu
-
-        bottomNavigation.setOnItemSelectedListener { item ->
-            when (item.itemId) {
-
-                R.id.nav_home -> {
-                    startActivity(Intent(this, home::class.java))
-                    finish()
-                    true
-                }
-
-                R.id.nav_menu -> {
-                    startActivity(Intent(this, menu::class.java))
-                    finish()
-                    true
-                }
-
-                R.id.nav_points -> {
-                    startActivity(Intent(this, redeem_points::class.java))
-                    finish()
-                    true
-                }
-
-                R.id.nav_profile -> {
-                    startActivity(Intent(this, UserInformation::class.java))
-                    finish()
-                    true
-                }
-
-                else -> false
             }
         }
 

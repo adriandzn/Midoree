@@ -8,17 +8,11 @@ data class MenuItem(
     val description: String = "",
     val image: String = "",
     val category: String = "",
-    val basePrice: Any = 0.0,
-    val size: Any? = null,
-    val sugarLevel: Any? = null,
-    val iceLevel: Any? = null,
-    val milkOption: Any? = null,
-    val addOn: Any? = null
-) : Serializable {
-    val priceAsDouble: Double
-        get() = when (basePrice) {
-            is Number -> basePrice.toDouble()
-            is String -> basePrice.toDoubleOrNull() ?: 0.0
-            else -> 0.0
-        }
-}
+    val basePrice: Double = 0.0,
+    val size: List<String>? = null,
+    val sugarLevel: List<String>? = null,
+    val iceLevel: List<String>? = null,
+    val milkOption: List<String>? = null,
+    val addOn: List<String>? = null
+) : Serializable
+// Serializable allows a MenuItem object to pass between activities using Intent

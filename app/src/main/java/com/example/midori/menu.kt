@@ -40,9 +40,8 @@ class menu : AppCompatActivity() {
         menuAdapter = MenuAdapter(
             itemList = menuList,
             onItemClick = { item ->
-                val intent = Intent(this, order_details::class.java).apply {
-                    putExtra("menu_item", item)
-                }
+                val intent = Intent(this, order_details::class.java)
+                intent.putExtra("menu_item", item)
                 startActivity(intent)
             }
         )
@@ -53,7 +52,6 @@ class menu : AppCompatActivity() {
 
         // Proceed to Checkout
         val btnViewBagMenu = findViewById<Button>(R.id.btnViewBagMenu)
-
         btnViewBagMenu.setOnClickListener {
             val intent = Intent(this, checkout::class.java)
             startActivity(intent)
@@ -61,9 +59,7 @@ class menu : AppCompatActivity() {
 
         // Nav Bar
         val bottomNavigation = findViewById<BottomNavigationView>(R.id.bottomNavigation)
-
         bottomNavigation.selectedItemId = R.id.nav_menu
-
         bottomNavigation.setOnItemSelectedListener { item ->
             when (item.itemId) {
 
@@ -92,11 +88,14 @@ class menu : AppCompatActivity() {
         }
     }
 
+    // Retrieve menuItems collection from Firestore
     private fun fetchMenuItems() {
         db.collection("menuItems")
             .get()
             .addOnSuccessListener { result ->
+                // Clear the existing list
                 menuList.clear()
+                // Loops through every document retrieved from Firestore
                 for (document in result) {
                     val item = document.toObject(MenuItem::class.java).copy(id = document.id)
                     menuList.add(item)
