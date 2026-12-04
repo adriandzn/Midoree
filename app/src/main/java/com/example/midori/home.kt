@@ -3,6 +3,8 @@ package com.example.midori
 
 import android.content.Intent
 import android.os.Bundle
+import android.widget.Button
+import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -25,6 +27,14 @@ class home : AppCompatActivity() {
             startActivity(Intent(this, MainActivity::class.java))
             finish()
             return
+        }
+
+        // Proceed to Menu
+        val btnExpMenuHome = findViewById<Button>(R.id.btnExpMenuHome)
+
+        btnExpMenuHome.setOnClickListener {
+            val intent = Intent(this, menu::class.java)
+            startActivity(intent)
         }
 
         // Nav Bar

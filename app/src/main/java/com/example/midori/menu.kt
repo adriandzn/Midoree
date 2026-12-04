@@ -2,6 +2,7 @@ package com.example.midori
 
 import android.content.Intent
 import android.os.Bundle
+import android.widget.Button
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -24,6 +25,14 @@ class menu : AppCompatActivity() {
             startActivity(Intent(this, MainActivity::class.java))
             finish()
             return
+        }
+
+        // Proceed to Checkout
+        val btnViewBagMenu = findViewById<Button>(R.id.btnViewBagMenu)
+
+        btnViewBagMenu.setOnClickListener {
+            val intent = Intent(this, checkout::class.java)
+            startActivity(intent)
         }
 
         // Nav Bar
