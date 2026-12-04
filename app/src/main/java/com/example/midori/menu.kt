@@ -31,7 +31,7 @@ class menu : AppCompatActivity() {
         val btnViewBagMenu = findViewById<Button>(R.id.btnViewBagMenu)
 
         btnViewBagMenu.setOnClickListener {
-            val intent = Intent(this, checkout::class.java)
+            val intent = Intent(this, order_details::class.java)
             startActivity(intent)
         }
 
