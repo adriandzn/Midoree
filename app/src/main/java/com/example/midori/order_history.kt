@@ -63,8 +63,6 @@ class order_history : AppCompatActivity() {
                 }
 
                 R.id.nav_profile -> {
-                    startActivity(Intent(this, UserInformation::class.java))
-                    finish()
                     true
                 }
 
