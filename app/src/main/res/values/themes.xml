@@ -1,9 +1,21 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
     <style name="Base.Theme.Midori" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+        <item name="colorPrimary">@color/midori_green</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSecondary">@color/midori_pink</item>
+        <item name="android:datePickerDialogTheme">@style/CustomDatePickerDialogTheme</item>
     </style>
 
     <style name="Theme.Midori" parent="Base.Theme.Midori" />
+
+    <!-- Custom DatePicker Dialog Theme -->
+    <style name="CustomDatePickerDialogTheme" parent="android:Theme.Material.Light.Dialog">
+        <item name="android:windowBackground">@color/white</item>
+        <item name="android:textColorPrimary">@color/black</item>
+        <item name="colorOnPrimary">@color/black</item>
+        <item name="colorOnSurface">@color/black</item>
+        <item name="android:colorAccent">@color/midori_green</item>
+        <item name="android:colorControlActivated">@color/midori_green</item>
+    </style>
 </resources>

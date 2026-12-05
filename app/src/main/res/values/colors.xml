@@ -2,4 +2,6 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="midori_green">#496B45</color>
+    <color name="midori_pink">#FFCAD9</color>
 </resources>

@@ -43,6 +43,7 @@ class Register : AppCompatActivity() {
 
             val datePickerDialog = DatePickerDialog(
                 this,
+                R.style.CustomDatePickerDialogTheme,
                 { _, selectedYear, selectedMonth, selectedDay ->
                     val formattedDate = String.format(Locale.US, "%02d-%02d-%04d", selectedMonth + 1, selectedDay, selectedYear)
                     etBirthday.setText(formattedDate)

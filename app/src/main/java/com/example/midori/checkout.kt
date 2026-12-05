@@ -4,6 +4,7 @@ package com.example.midori
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
+import android.widget.ImageButton
 import androidx.appcompat.app.AppCompatActivity
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.firebase.auth.FirebaseAuth
@@ -23,6 +24,14 @@ class checkout : AppCompatActivity() {
             startActivity(Intent(this, MainActivity::class.java))
             finish()
             return
+        }
+
+        // Back Button
+        val btnArrow = findViewById<ImageButton>(R.id.btnArrow)
+
+        btnArrow.setOnClickListener {
+            startActivity(Intent(this, menu::class.java))
+            finish()
         }
 
         // Proceed to Confirmation
