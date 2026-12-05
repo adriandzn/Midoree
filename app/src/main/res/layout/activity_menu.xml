@@ -48,9 +48,11 @@
         android:layout_marginHorizontal="20dp"
         android:layout_marginTop="15dp"
         android:hint="Search Matcha and Pastries"
+        android:textColor="#FFFFFF"
         android:textColorHint="#FFCAD9"
         android:background="@drawable/edit_text_transparent"
-        android:inputType="textEmailAddress"
+        android:inputType="text"
+        android:imeOptions="actionSearch"
         />
 
 
@@ -97,17 +99,14 @@
     </LinearLayout>
 
 
-
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerViewMenu"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1"
         android:layout_marginTop="4dp"
         android:layout_marginBottom="4dp"
+        android:layout_weight="1"
         tools:listitem="@layout/item_menu" />
-
-
 
     <Button
         android:id="@+id/btnViewBagMenu"

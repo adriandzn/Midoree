@@ -1,4 +1,3 @@
-
 package com.example.midori
 
 import android.content.Intent
