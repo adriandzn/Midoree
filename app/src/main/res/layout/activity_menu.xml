@@ -48,9 +48,11 @@
         android:layout_marginHorizontal="20dp"
         android:layout_marginTop="15dp"
         android:hint="Search Matcha and Pastries"
+        android:textColor="#FFFFFF"
         android:textColorHint="#FFCAD9"
         android:background="@drawable/edit_text_transparent"
-        android:inputType="textEmailAddress"
+        android:inputType="text"
+        android:imeOptions="actionSearch"
         />
 
 
