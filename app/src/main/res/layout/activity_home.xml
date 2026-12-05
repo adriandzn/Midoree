@@ -13,8 +13,8 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
         android:gravity="center_vertical"
+        android:orientation="horizontal"
         android:paddingHorizontal="20dp"
         android:paddingTop="20dp"
         android:paddingBottom="10dp">
@@ -34,10 +34,10 @@
 
     <View
         android:layout_width="match_parent"
-        android:layout_height="2dp"
-        android:layout_marginTop="10dp"
+        android:layout_height="1dp"
+        android:layout_marginHorizontal="20dp"
         android:layout_marginBottom="10dp"
-        android:background="#FFFFFF" />
+        android:background="#33FFFFFF" />
 
     <!-- Scrollable Content -->
     <ScrollView
@@ -50,7 +50,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:paddingBottom="24dp"/>
+            android:paddingBottom="24dp">
 
             <!-- Greeting Banner -->
             <TextView
@@ -179,6 +179,7 @@
                 </RelativeLayout>
             </androidx.cardview.widget.CardView>
 
+        </LinearLayout>
     </ScrollView>
 
     <!-- Fixed Action & Navigation -->
