@@ -1,5 +1,6 @@
 package com.example.midori
 
+import android.app.DatePickerDialog
 import android.app.Dialog
 import android.content.Intent
 import android.os.Bundle
@@ -11,6 +12,8 @@ import androidx.appcompat.app.AppCompatActivity
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.android.material.bottomnavigation.BottomNavigationView
+import java.text.SimpleDateFormat
+import java.util.Calendar
 
 class UserInformation : AppCompatActivity() {
     private val auth = FirebaseAuth.getInstance()
@@ -172,6 +175,29 @@ class UserInformation : AppCompatActivity() {
         etLastName.setText(tvLastName.text.toString())
         etBirthday.setText(tvBirthday.text.toString())
         etTelephone.setText(tvTelephone.text.toString())
+
+        // Show DatePickerDialog when tapping Date of Birth input field
+        etBirthday.setOnClickListener {
+            val calendar = Calendar.getInstance()
+            val year = calendar.get(Calendar.YEAR)
+            val month = calendar.get(Calendar.MONTH)
+            val day = calendar.get(Calendar.DAY_OF_MONTH)
+
+            val datePickerDialog = DatePickerDialog(
+                this,
+                R.style.CustomDatePickerDialogTheme,
+                { _, selectedYear, selectedMonth, selectedDay ->
+                    val selectedCalendar = Calendar.getInstance()
+                    selectedCalendar.set(selectedYear, selectedMonth, selectedDay)
+                    val formattedDate = SimpleDateFormat("MMMM d, yyyy").format(selectedCalendar.time)
+                    etBirthday.setText(formattedDate)
+                },
+                year,
+                month,
+                day
+            )
+            datePickerDialog.show()
+        }
 
         btnSave.setOnClickListener {
 
