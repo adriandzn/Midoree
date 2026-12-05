@@ -115,6 +115,7 @@ class menu : AppCompatActivity() {
             val intent = Intent(this, checkout::class.java)
             startActivity(intent)
         }
+        updateViewBagButton()
 
         // Nav Bar
         val bottomNavigation = findViewById<BottomNavigationView>(R.id.bottomNavigation)
@@ -228,5 +229,22 @@ class menu : AppCompatActivity() {
         return name.contains("cake") || name.contains("cookie") || name.contains("bread") ||
                 name.contains("pastry") || name.contains("croissant") || name.contains("muffin") ||
                 name.contains("pie") || name.contains("donut") || name.contains("tart")
+    }
+
+    override fun onResume() {
+        super.onResume()
+        updateViewBagButton()
+    }
+
+    private fun updateViewBagButton() {
+        val btnViewBagMenu = findViewById<Button>(R.id.btnViewBagMenu) ?: return
+        val itemCount = CartManager.getItemCount()
+        val total = CartManager.getTotalAmount()
+        if (itemCount > 0) {
+            val formattedTotal = if (total % 1.0 == 0.0) "₱ ${total.toInt()}.00" else "₱ ${"%.2f".format(total)}"
+            btnViewBagMenu.text = "View Bag ($itemCount item${if (itemCount > 1) "s" else ""}) · $formattedTotal"
+        } else {
+            btnViewBagMenu.text = "View Bag · ₱ 0.00"
+        }
     }
 }
