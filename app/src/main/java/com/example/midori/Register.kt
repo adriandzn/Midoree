@@ -136,7 +136,6 @@ class Register : AppCompatActivity() {
                                             "Registration Successful!",
                                             Toast.LENGTH_SHORT
                                         ).show()
-
                                         finish()
                                     }
                                     .addOnFailureListener { exception ->
