@@ -137,7 +137,6 @@ class Register : AppCompatActivity() {
                                             Toast.LENGTH_SHORT
                                         ).show()
 
-                                        startActivity(Intent(this, MainActivity::class.java))
                                         finish()
                                     }
                                     .addOnFailureListener { exception ->
@@ -173,8 +172,6 @@ class Register : AppCompatActivity() {
 
         // Go Back to Login
         btnLoginRg.setOnClickListener {
-            val intent = Intent(this, MainActivity::class.java)
-            startActivity(intent)
             finish()
         }
 
