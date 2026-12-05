@@ -12,8 +12,8 @@ import androidx.appcompat.app.AppCompatActivity
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.android.material.bottomnavigation.BottomNavigationView
+import java.text.SimpleDateFormat
 import java.util.Calendar
-import java.util.Locale
 
 class UserInformation : AppCompatActivity() {
     private val auth = FirebaseAuth.getInstance()
@@ -187,7 +187,9 @@ class UserInformation : AppCompatActivity() {
                 this,
                 R.style.CustomDatePickerDialogTheme,
                 { _, selectedYear, selectedMonth, selectedDay ->
-                    val formattedDate = String.format(Locale.US, "%02d-%02d-%04d", selectedMonth + 1, selectedDay, selectedYear)
+                    val selectedCalendar = Calendar.getInstance()
+                    selectedCalendar.set(selectedYear, selectedMonth, selectedDay)
+                    val formattedDate = SimpleDateFormat("MMMM d, yyyy").format(selectedCalendar.time)
                     etBirthday.setText(formattedDate)
                 },
                 year,
