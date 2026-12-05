@@ -47,7 +47,6 @@ class MainActivity : AppCompatActivity() {
 
                             val intent = Intent(this, home::class.java)
                             startActivity(intent)
-
                             finish()
                         } else {
                             val exception = task.exception
@@ -71,7 +70,6 @@ class MainActivity : AppCompatActivity() {
         btnCreateAcc.setOnClickListener {
             val intent = Intent(this, Register::class.java)
             startActivity(intent)
-            finish()
         }
 
     }

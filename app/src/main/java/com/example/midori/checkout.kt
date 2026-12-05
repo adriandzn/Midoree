@@ -27,9 +27,7 @@ class checkout : AppCompatActivity() {
 
         // Back Button
         val btnArrow = findViewById<ImageButton>(R.id.btnArrow)
-
         btnArrow.setOnClickListener {
-            startActivity(Intent(this, menu::class.java))
             finish()
         }
 
