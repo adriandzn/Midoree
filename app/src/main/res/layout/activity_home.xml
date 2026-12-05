@@ -5,23 +5,32 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
     android:background="@drawable/gradient_background"
+    android:orientation="vertical"
     tools:context=".home">
 
-    <!-- Top Header -->
-    <TextView
-        android:id="@+id/tvMidoreeHome"
-        android:layout_width="wrap_content"
+    <!-- Top Header Bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginHorizontal="20dp"
-        android:layout_marginTop="25dp"
-        android:layout_marginBottom="10dp"
-        android:fontFamily="@font/kaushan_script"
-        android:text="Midoree"
-        android:textColor="#FFCAD9"
-        android:textSize="30sp"
-        android:textStyle="italic" />
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="20dp"
+        android:paddingTop="20dp"
+        android:paddingBottom="10dp">
+
+        <TextView
+            android:id="@+id/tvMidoreeHome"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:fontFamily="@font/kaushan_script"
+            android:text="Midoree"
+            android:textColor="#FFCAD9"
+            android:textSize="32sp"
+            android:textStyle="bold|italic" />
+
+    </LinearLayout>
 
     <View
         android:layout_width="match_parent"
@@ -34,97 +43,141 @@
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1">
+        android:layout_weight="1"
+        android:fillViewport="true">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:paddingBottom="20dp">
+            android:paddingBottom="24dp"/>
 
+            <!-- Greeting Banner -->
             <TextView
                 android:id="@+id/tvUserTitleHome"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="20dp"
-                android:layout_marginTop="10dp"
+                android:layout_marginTop="8dp"
                 android:fontFamily="@font/pacifico"
                 android:text="Hi, User!"
                 android:textColor="#FFFFFF"
                 android:textSize="28sp" />
 
+            <!-- Points Summary Card -->
             <LinearLayout
                 android:id="@+id/llPointsContainer"
-                android:orientation="horizontal"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:padding="14dp"
                 android:layout_marginHorizontal="20dp"
-                android:layout_marginTop="15dp"
-                android:background="@drawable/points_bg">
+                android:layout_marginTop="16dp"
+                android:background="@drawable/points_bg"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="16dp">
+
+                <TextView
+                    android:id="@+id/tvPointsBadge"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:background="@drawable/menu_bg"
+                    android:backgroundTint="#FFCAD9"
+                    android:gravity="center"
+                    android:text="★"
+                    android:textColor="#263B24"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
 
                 <LinearLayout
-                    android:layout_width="match_parent"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical">
+                    android:layout_marginStart="14dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
 
                     <TextView
                         android:id="@+id/tvYourPoints"
-                        android:layout_width="0dp"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="Your points"
-                        android:textColor="#FFFFFF"
-                        android:textSize="14sp"
+                        android:text="Your Available Points"
+                        android:textColor="#F5B1C0"
+                        android:textSize="13sp"
                         android:textStyle="bold" />
 
                     <TextView
                         android:id="@+id/tvPoints"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
                         android:text="240 pts"
                         android:textColor="#FFFFFF"
-                        android:textSize="14sp"
+                        android:textSize="22sp"
                         android:textStyle="bold" />
-
                 </LinearLayout>
 
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Redeem ›"
+                    android:textColor="#FFCAD9"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
             </LinearLayout>
 
-            <ImageView
-                android:id="@+id/ivHomePhoto"
+            <!-- Hero Promo Banner Card -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cvHeroBanner"
                 android:layout_width="match_parent"
-                android:layout_height="150dp"
+                android:layout_height="190dp"
+                android:layout_marginHorizontal="20dp"
                 android:layout_marginTop="20dp"
-                android:scaleType="fitCenter"
-                android:src="@drawable/barista"/>
+                app:cardBackgroundColor="#263B24"
+                app:cardCornerRadius="18dp"
+                app:cardElevation="6dp">
 
-            <TextView
-                android:id="@+id/tvSloganHome"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="I feel like going for some matcha right now."
-                android:layout_marginTop="15dp"
-                android:layout_marginHorizontal="20dp"
-                android:layout_gravity="center"
-                android:textColor="#FFFFFF"
-                android:textSize="16sp"
-                android:textStyle="bold" />
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent">
 
-            <TextView
-                android:id="@+id/tvSlogan2Home"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Order some hand-whisked matcha and freshly baked pastries."
-                android:layout_marginTop="8dp"
-                android:layout_marginHorizontal="20dp"
-                android:layout_gravity="center"
-                android:gravity="center"
-                android:textColor="#F5B1C0"
-                android:textSize="14sp" />
+                    <ImageView
+                        android:id="@+id/ivHomePhoto"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:alpha="0.4"
+                        android:contentDescription="Matcha promo banner"
+                        android:scaleType="centerCrop"
+                        android:src="@drawable/barista" />
 
-        </LinearLayout>
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="center_vertical"
+                        android:orientation="vertical"
+                        android:padding="22dp">
+
+                        <TextView
+                            android:id="@+id/tvHeroTitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/pacifico"
+                            android:text="Matcha Made Better"
+                            android:textColor="#FFFFFF"
+                            android:textSize="24sp" />
+
+                        <TextView
+                            android:id="@+id/tvSlogan2Home"
+                            android:layout_width="230dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:text="Hand-whisked matcha &amp; freshly baked pastries made with care."
+                            android:textColor="#FFCAD9"
+                            android:textSize="13sp" />
+
+                    </LinearLayout>
+                </RelativeLayout>
+            </androidx.cardview.widget.CardView>
 
     </ScrollView>
 
@@ -134,20 +187,22 @@
         android:layout_width="match_parent"
         android:layout_height="50dp"
         android:layout_marginHorizontal="20dp"
-        android:layout_marginVertical="20dp"
+        android:layout_marginVertical="12dp"
+        android:backgroundTint="#FFCAD9"
         android:text="Explore Menu"
         android:textColor="#2C412A"
-        android:backgroundTint="#FFCAD9" />
+        android:textSize="16sp"
+        android:textStyle="bold" />
 
     <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/bottomNavigation"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:menu="@menu/bottom_nav_menu"
-        app:labelVisibilityMode="labeled"
         app:backgroundTint="#263B24"
         app:itemIconTint="#FFFFFF"
+        app:itemRippleColor="#F5B1C0"
         app:itemTextColor="#FFFFFF"
-        app:itemRippleColor="#F5B1C0"/>
+        app:labelVisibilityMode="labeled"
+        app:menu="@menu/bottom_nav_menu" />
 
 </LinearLayout>
