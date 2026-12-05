@@ -77,6 +77,7 @@
                 android:background="@drawable/menu_bg">
 
                 <TextView
+                    android:id="@+id/tvItemNameRI"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Matcha Latte"
@@ -85,6 +86,7 @@
                     android:textColor="#2C412A"/>
 
                 <TextView
+                    android:id="@+id/tvItemSummaryRI"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="1 item · 100 points"
@@ -123,6 +125,7 @@
                     android:textStyle="bold"/>
 
                 <TextView
+                    android:id="@+id/tvAvailablePointsRI"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="146 Points"
@@ -150,6 +153,7 @@
                     android:textStyle="bold"/>
 
                 <TextView
+                    android:id="@+id/tvPointsToRedeemRI"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="100 Points"
@@ -183,6 +187,7 @@
                     android:textStyle="bold"/>
 
                 <TextView
+                    android:id="@+id/tvRemainingBalanceRI"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="46 Points"
