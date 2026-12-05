@@ -9,13 +9,14 @@
     android:orientation="vertical"
     tools:context=".Register">
 
+    <!-- Top Header -->
     <LinearLayout
+        android:orientation="horizontal"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
         android:gravity="center_vertical"
         android:layout_marginTop="15dp"
-        android:padding="10dp">
+        android:padding="12dp">
 
         <ImageButton
             android:id="@+id/btnArrow"
@@ -23,19 +24,19 @@
             android:layout_height="40dp"
             android:src="@drawable/baseline_arrow_back_24"
             android:background="@android:color/transparent"
-            android:contentDescription="Open options"
-             />
+            android:contentDescription="Go back" />
 
         <TextView
             android:id="@+id/tvCreateAcc"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
             android:text="Create Account"
-            android:textSize="20sp"
-            android:textColor="#FFFFFF"/>
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF" />
 
     </LinearLayout>
-
 
     <View
         android:layout_width="match_parent"
@@ -44,181 +45,258 @@
         android:layout_marginBottom="10dp"
         android:background="#FFFFFF" />
 
-    <TextView
-        android:id="@+id/tvJoinMidoree"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="20dp"
-        android:layout_marginTop="20dp"
-        android:fontFamily="@font/pacifico"
-        android:text="Join Midoree"
-        android:textColor="#FFCAD9"
-        android:textSize="30sp"
-        android:textStyle="italic" />
-    <TextView
-        android:id="@+id/tvFirstNameTxt"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="First name:"
-        android:layout_marginTop="20dp"
-        android:layout_marginStart="20dp"
-        android:textColor="#FFFFFF"/>
-
-    <EditText
-        android:id="@+id/etFirstNameInput"
+    <!-- Scrollable Body -->
+    <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="50dp"
-        android:layout_marginHorizontal="20dp"
-        android:hint="Enter Your First name"
-        android:textColorHint="#FFFFFF"
-        android:background="@drawable/edit_text_transparent"
-        android:inputType="textPersonName"
-        android:textColor="#FFFFFF"
-        />
+        android:layout_height="0dp"
+        android:layout_weight="1">
 
-    <TextView
-        android:id="@+id/tvLastNameTxt"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Last name:"
-        android:layout_marginTop="20dp"
-        android:layout_marginStart="20dp"
-        android:textColor="#FFFFFF"/>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="20dp">
 
-    <EditText
-        android:id="@+id/etLastNameInput"
-        android:layout_width="match_parent"
-        android:layout_height="50dp"
-        android:layout_marginHorizontal="20dp"
-        android:hint="Enter Your Last name"
-        android:textColorHint="#FFFFFF"
-        android:background="@drawable/edit_text_transparent"
-        android:inputType="textPersonName"
-        android:textColor="#FFFFFF"
-        />
+            <TextView
+                android:id="@+id/tvJoinMidoree"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="10dp"
+                android:fontFamily="@font/pacifico"
+                android:text="Join Midoree"
+                android:textColor="#FFCAD9"
+                android:textSize="28sp" />
 
-    <TextView
-        android:id="@+id/tvEmailTxtRg"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Email:"
-        android:layout_marginTop="20dp"
-        android:layout_marginStart="20dp"
-        android:textColor="#FFFFFF"/>
+            <!-- First Name & Last Name (Side-by-Side) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="16dp">
 
-    <EditText
-        android:id="@+id/etEmailInputRg"
-        android:layout_width="match_parent"
-        android:layout_height="50dp"
-        android:layout_marginHorizontal="20dp"
-        android:hint="Enter Your Email"
-        android:textColorHint="#FFFFFF"
-        android:background="@drawable/edit_text_transparent"
-        android:inputType="textEmailAddress"
-        android:textColor="#FFFFFF"
-        />
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:layout_marginEnd="6dp">
 
-    <TextView
-        android:id="@+id/tvPasswdTxtRg"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Password:"
-        android:layout_marginTop="20dp"
-        android:layout_marginStart="20dp"
-        android:textColor="#FFFFFF"/>
+                    <TextView
+                        android:id="@+id/tvFirstNameTxt"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="First name:"
+                        android:textColor="#FFFFFF"
+                        android:textStyle="bold" />
 
-    <EditText
-        android:id="@+id/etPasswdInputRg"
-        android:layout_width="match_parent"
-        android:layout_height="50dp"
-        android:layout_marginHorizontal="20dp"
-        android:hint="Enter Your Password"
-        android:textColorHint="#FFFFFF"
-        android:background="@drawable/edit_text_transparent"
-        android:inputType="textPassword"
-        android:textColor="#FFFFFF"
-        />
+                    <EditText
+                        android:id="@+id/etFirstNameInput"
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:layout_marginTop="6dp"
+                        android:hint="First name"
+                        android:textColorHint="#FFCAD9"
+                        android:background="@drawable/edit_text_transparent"
+                        android:inputType="textPersonName"
+                        android:textColor="#FFFFFF" />
 
-    <TextView
-        android:id="@+id/tvPasswdInputConfirm"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Confirm Password:"
-        android:layout_marginTop="20dp"
-        android:layout_marginStart="20dp"
-        android:textColor="#FFFFFF"/>
+                </LinearLayout>
 
-    <EditText
-        android:id="@+id/etPasswdInputConfirm"
-        android:layout_width="match_parent"
-        android:layout_height="50dp"
-        android:layout_marginHorizontal="20dp"
-        android:hint="Re-enter your Password"
-        android:textColorHint="#FFFFFF"
-        android:background="@drawable/edit_text_transparent"
-        android:inputType="textPassword"
-        android:textColor="#FFFFFF"
-        />
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:layout_marginStart="6dp">
 
-    <TextView
-        android:id="@+id/tvPhoneNumberTxtRg"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Phone Number:"
-        android:layout_marginTop="20dp"
-        android:layout_marginStart="20dp"
-        android:textColor="#FFFFFF"/>
+                    <TextView
+                        android:id="@+id/tvLastNameTxt"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Last name:"
+                        android:textColor="#FFFFFF"
+                        android:textStyle="bold" />
 
-    <EditText
-        android:id="@+id/etPhoneNumberInputRg"
-        android:layout_width="match_parent"
-        android:layout_height="50dp"
-        android:layout_marginHorizontal="20dp"
-        android:hint="Enter Your Phone Number"
-        android:textColorHint="#FFFFFF"
-        android:background="@drawable/edit_text_transparent"
-        android:inputType="phone"
-        android:textColor="#FFFFFF"
-        />
+                    <EditText
+                        android:id="@+id/etLastNameInput"
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:layout_marginTop="6dp"
+                        android:hint="Last name"
+                        android:textColorHint="#FFCAD9"
+                        android:background="@drawable/edit_text_transparent"
+                        android:inputType="textPersonName"
+                        android:textColor="#FFFFFF" />
 
-    <TextView
-        android:id="@+id/tvBirthdayTxtRg"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Date of Birth:"
-        android:layout_marginTop="20dp"
-        android:layout_marginStart="20dp"
-        android:textColor="#FFFFFF"/>
+                </LinearLayout>
 
-    <EditText
-        android:id="@+id/etBirthdayInputRg"
-        android:layout_width="match_parent"
-        android:layout_height="50dp"
-        android:layout_marginHorizontal="20dp"
-        android:hint="MM-DD-YYYY"
-        android:textColorHint="#FFFFFF"
-        android:background="@drawable/edit_text_transparent"
-        android:inputType="date"
-        android:textColor="#FFFFFF"
-        />
+            </LinearLayout>
 
-    <TextView
-        android:id="@+id/tvPolicy"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="By creating an account, you agree to our Terms of service and Privacy policy."
-        android:layout_marginTop="10dp"
-        android:layout_marginHorizontal="20dp"
-        android:layout_gravity="center"
-        android:textColor="#FFFFFF"/>
+            <!-- Email -->
+            <TextView
+                android:id="@+id/tvEmailTxtRg"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Email:"
+                android:layout_marginTop="16dp"
+                android:layout_marginHorizontal="20dp"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold" />
 
-    <Button
-        android:id="@+id/btnCreateAccRg"
-        android:layout_width="match_parent"
-        android:layout_height="50dp"
-        android:layout_margin="20dp"
-        android:text="Create Account"
-        android:textColor="#2C412A"
-        android:backgroundTint="#FFCAD9"
-        />
+            <EditText
+                android:id="@+id/etEmailInputRg"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="6dp"
+                android:hint="Enter your email address"
+                android:textColorHint="#FFCAD9"
+                android:background="@drawable/edit_text_transparent"
+                android:inputType="textEmailAddress"
+                android:textColor="#FFFFFF" />
+
+            <!-- Password -->
+            <TextView
+                android:id="@+id/tvPasswdTxtRg"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Password:"
+                android:layout_marginTop="16dp"
+                android:layout_marginHorizontal="20dp"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/etPasswdInputRg"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="6dp"
+                android:hint="Enter your password"
+                android:textColorHint="#FFCAD9"
+                android:background="@drawable/edit_text_transparent"
+                android:inputType="textPassword"
+                android:textColor="#FFFFFF" />
+
+            <!-- Confirm Password -->
+            <TextView
+                android:id="@+id/tvPasswdInputConfirm"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Confirm Password:"
+                android:layout_marginTop="16dp"
+                android:layout_marginHorizontal="20dp"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/etPasswdInputConfirm"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="6dp"
+                android:hint="Re-enter your password"
+                android:textColorHint="#FFCAD9"
+                android:background="@drawable/edit_text_transparent"
+                android:inputType="textPassword"
+                android:textColor="#FFFFFF" />
+
+            <!-- Phone Number & Birthday (Side-by-Side) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="16dp">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:layout_marginEnd="6dp">
+
+                    <TextView
+                        android:id="@+id/tvPhoneNumberTxtRg"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Phone Number:"
+                        android:textColor="#FFFFFF"
+                        android:textStyle="bold" />
+
+                    <EditText
+                        android:id="@+id/etPhoneNumberInputRg"
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:layout_marginTop="6dp"
+                        android:hint="Phone number"
+                        android:textColorHint="#FFCAD9"
+                        android:background="@drawable/edit_text_transparent"
+                        android:inputType="phone"
+                        android:textColor="#FFFFFF" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:layout_marginStart="6dp">
+
+                    <TextView
+                        android:id="@+id/tvBirthdayTxtRg"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Date of Birth:"
+                        android:textColor="#FFFFFF"
+                        android:textStyle="bold" />
+
+                    <EditText
+                        android:id="@+id/etBirthdayInputRg"
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:layout_marginTop="6dp"
+                        android:hint="MM-DD-YYYY"
+                        android:textColorHint="#FFCAD9"
+                        android:background="@drawable/edit_text_transparent"
+                        android:focusable="false"
+                        android:clickable="true"
+                        android:inputType="none"
+                        android:textColor="#FFFFFF" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <!-- Terms & Policy Text -->
+            <TextView
+                android:id="@+id/tvPolicy"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="By creating an account, you agree to our Terms of service and Privacy policy."
+                android:layout_marginTop="16dp"
+                android:layout_marginHorizontal="20dp"
+                android:gravity="center"
+                android:textSize="12sp"
+                android:textColor="#FFCAD9"/>
+
+            <!-- Create Account Button -->
+            <Button
+                android:id="@+id/btnCreateAccRg"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="20dp"
+                android:layout_marginBottom="10dp"
+                android:text="Create Account"
+                android:textColor="#2C412A"
+                android:backgroundTint="#FFCAD9" />
+
+        </LinearLayout>
+
+    </ScrollView>
+
 </LinearLayout>

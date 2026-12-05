@@ -10,21 +10,23 @@
     tools:context=".menu">
 
 
-
+    <!-- Top Header -->
     <LinearLayout
         android:orientation="horizontal"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:gravity="center_vertical"
         android:layout_marginTop="15dp"
-        android:padding="10dp">
+        android:padding="12dp">
 
         <TextView
             android:id="@+id/tvMenuTxt"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
             android:text="Menu"
-            android:layout_margin="10dp"
-            android:textSize="25sp"
+            android:textSize="22sp"
+            android:textStyle="bold"
             android:textColor="#FFFFFF"
             />
 

@@ -9,11 +9,12 @@
     android:orientation="vertical"
     tools:context=".redeem_item">
 
+    <!-- Top Header -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:padding="10dp"
+        android:padding="12dp"
         android:layout_marginTop="15dp"
         android:gravity="center_vertical">
 
@@ -23,18 +24,18 @@
             android:layout_height="40dp"
             android:src="@drawable/baseline_arrow_back_24"
             android:background="@android:color/transparent"
-            android:contentDescription="Open options"
-            />
+            android:contentDescription="Go back" />
 
         <TextView
             android:id="@+id/tvRedeemItem"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
             android:text="Redeem Item"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF" />
 
-            android:textSize="25sp"
-            android:textColor="#FFFFFF"
-            />
     </LinearLayout>
 
     <View
@@ -44,140 +45,167 @@
         android:layout_marginBottom="10dp"
         android:background="#FFFFFF" />
 
-    <ImageView
-        android:id="@+id/ivHomePhoto"
+    <!-- Scrollable Content -->
+    <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="150dp"
-        android:layout_marginTop="10dp"
-        android:src="@drawable/drink"/>
+        android:layout_height="0dp"
+        android:layout_weight="1">
 
-
-
-    <LinearLayout
-        android:orientation="vertical"
-        android:layout_width="375dp"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:layout_marginTop="20dp"
-        android:background="@drawable/edit_text_transparent">
-
-        <TextView
-            android:layout_width="wrap_content"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Matcha Latte"
-            android:textStyle="bold"
-            android:textColor="#FFFFFF"/>
+            android:orientation="vertical"
+            android:paddingBottom="20dp">
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="1 item · 100 points"
-            android:textColor="#FFCAD9"
-            android:layout_marginTop="5dp"/>
+            <ImageView
+                android:id="@+id/ivHomePhoto"
+                android:layout_width="match_parent"
+                android:layout_height="150dp"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="10dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/drink" />
 
-    </LinearLayout>
+            <!-- Item Card -->
+            <LinearLayout
+                android:orientation="vertical"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="16dp"
+                android:padding="16dp"
+                android:background="@drawable/menu_bg">
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Redemption Summary"
-        android:textColor="#FFFFFF"
-        android:layout_marginStart="30sp"
-        android:layout_marginTop="10dp"
-        android:textStyle="bold"/>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Matcha Latte"
+                    android:textStyle="bold"
+                    android:textSize="18sp"
+                    android:textColor="#2C412A"/>
 
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="1 item · 100 points"
+                    android:textColor="#496B45"
+                    android:textSize="14sp"
+                    android:layout_marginTop="4dp"/>
 
+            </LinearLayout>
 
-    <LinearLayout
-        android:orientation="horizontal"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Redemption Summary"
+                android:textColor="#FFFFFF"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="20dp"
+                android:textSize="18sp"
+                android:textStyle="bold"/>
 
-        <TextView
-            android:layout_width="275dp"
-            android:layout_height="wrap_content"
-            android:text="Available Points"
-            android:textColor="#FFCAD9"
-            android:layout_marginStart="30sp"
-            android:layout_marginTop="10dp"
-            android:textStyle="bold"/>
+            <!-- Available Points Row -->
+            <LinearLayout
+                android:orientation="horizontal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="12dp"
+                android:gravity="center_vertical">
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="146 Points"
-            android:textColor="#FFFFFF"
-            android:layout_marginTop="10dp" />
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Available Points"
+                    android:textColor="#FFCAD9"
+                    android:textSize="15sp"
+                    android:textStyle="bold"/>
 
-    </LinearLayout>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="146 Points"
+                    android:textColor="#FFFFFF"
+                    android:textSize="15sp" />
 
-    <LinearLayout
-        android:orientation="horizontal"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+            </LinearLayout>
 
-        <TextView
-            android:layout_width="275dp"
-            android:layout_height="wrap_content"
-            android:text="Points to Redeem"
-            android:textColor="#FFCAD9"
-            android:layout_marginStart="30sp"
-            android:layout_marginTop="10dp"
-            android:textStyle="bold"/>
+            <!-- Points to Redeem Row -->
+            <LinearLayout
+                android:orientation="horizontal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="10dp"
+                android:gravity="center_vertical">
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="100 Points"
-            android:textColor="#FFFFFF"
-            android:layout_marginTop="10dp" />
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Points to Redeem"
+                    android:textColor="#FFCAD9"
+                    android:textSize="15sp"
+                    android:textStyle="bold"/>
 
-    </LinearLayout>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="100 Points"
+                    android:textColor="#FFFFFF"
+                    android:textSize="15sp" />
 
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="2dp"
-        android:layout_marginVertical="10dp"
-        android:layout_marginHorizontal="15dp"
-        android:background="#FFFFFF" />
+            </LinearLayout>
 
-    <LinearLayout
-        android:orientation="horizontal"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginVertical="15dp"
+                android:layout_marginHorizontal="20dp"
+                android:background="#44FFFFFF" />
 
-        <TextView
-            android:layout_width="275dp"
-            android:layout_height="wrap_content"
-            android:text="Remaining Balance"
-            android:textColor="#FFFFFF"
-            android:layout_marginStart="30sp"
-            android:layout_marginTop="10dp"
-            android:textStyle="bold"/>
+            <!-- Remaining Balance Row -->
+            <LinearLayout
+                android:orientation="horizontal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="20dp"
+                android:gravity="center_vertical">
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="46 Points"
-            android:textColor="#FFFFFF"
-            android:layout_marginTop="10dp" />
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Remaining Balance"
+                    android:textColor="#FFFFFF"
+                    android:textSize="16sp"
+                    android:textStyle="bold"/>
 
-    </LinearLayout>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="46 Points"
+                    android:textColor="#FFFFFF"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
 
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </ScrollView>
+
+    <!-- Fixed Action & Navigation -->
     <Button
         android:id="@+id/btnRedeemPoints"
         android:layout_width="match_parent"
         android:layout_height="50dp"
-        android:layout_margin="20dp"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginVertical="20dp"
         android:text="Redeem Points"
         android:textColor="#2C412A"
-        android:backgroundTint="#FFCAD9"
-        />
-
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1" />
+        android:backgroundTint="#FFCAD9" />
 
     <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/bottomNavigation"

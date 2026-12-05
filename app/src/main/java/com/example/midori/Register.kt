@@ -1,14 +1,17 @@
 package com.example.midori
 
+import android.app.DatePickerDialog
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
 import android.widget.EditText
-import android.widget.Toast
 import android.widget.ImageButton
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
+import java.util.Calendar
+import java.util.Locale
 
 class Register : AppCompatActivity() {
     // Initialize Firebase Authentication
@@ -30,8 +33,30 @@ class Register : AppCompatActivity() {
         val btnCreateAccRg = findViewById<Button>(R.id.btnCreateAccRg)
         val btnLoginRg = findViewById<ImageButton>(R.id.btnArrow)
 
-        btnCreateAccRg.setOnClickListener {
 
+        // Show DatePickerDialog when tapping Date of Birth input field
+        etBirthday.setOnClickListener {
+            val calendar = Calendar.getInstance()
+            val year = calendar.get(Calendar.YEAR)
+            val month = calendar.get(Calendar.MONTH)
+            val day = calendar.get(Calendar.DAY_OF_MONTH)
+
+            val datePickerDialog = DatePickerDialog(
+                this,
+                { _, selectedYear, selectedMonth, selectedDay ->
+                    val formattedDate = String.format(Locale.US, "%02d-%02d-%04d", selectedMonth + 1, selectedDay, selectedYear)
+                    etBirthday.setText(formattedDate)
+                },
+                year,
+                month,
+                day
+            )
+            datePickerDialog.show()
+        }
+
+
+        // Create Account
+        btnCreateAccRg.setOnClickListener {
             val firstName = etFirstName.text.toString().trim()
             val lastName = etLastName.text.toString().trim()
             val birthday = etBirthday.text.toString().trim()
@@ -143,6 +168,7 @@ class Register : AppCompatActivity() {
             }
         }
 
+        // Go Back to Login
         btnLoginRg.setOnClickListener {
             val intent = Intent(this, MainActivity::class.java)
             startActivity(intent)

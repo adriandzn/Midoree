@@ -9,26 +9,25 @@
     android:orientation="vertical"
     tools:context=".confirmation">
 
-
-
+    <!-- Top Header -->
     <LinearLayout
         android:orientation="horizontal"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="15dp"
-        android:padding="10dp">
+        android:padding="12dp">
 
         <TextView
             android:id="@+id/tvOrderConfirm"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Order Confirmation"
-            android:layout_margin="10dp"
-            android:textSize="20sp"
+            android:layout_marginStart="10dp"
+            android:textSize="22sp"
+            android:textStyle="bold"
             android:textColor="#FFFFFF"/>
 
     </LinearLayout>
-
 
     <View
         android:layout_width="match_parent"
@@ -37,154 +36,178 @@
         android:layout_marginBottom="10dp"
         android:background="#FFFFFF" />
 
-    <ImageView
-        android:id="@+id/ivConfirm"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:src="@drawable/baseline_check_circle_outline_24"
-        android:layout_gravity="center"
-        android:layout_marginTop="70dp"
-        />
-
-    <TextView
-        android:id="@+id/tvGreetUserOC"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:fontFamily="@font/kaushan_script"
-        android:text="Thanks, User!"
-        android:textColor="#FFFFFF"
-        android:textSize="40dp" />
-
-    <TextView
-        android:id="@+id/tvSloganOrderConfirm"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Your order is in. Prepare for the best matcha you’ll ever taste."
-        android:layout_marginTop="10dp"
-        android:layout_marginHorizontal="20dp"
-        android:gravity="center"
-        android:textColor="#FFFFFF"/>
-
-
-
-    <LinearLayout
-        android:orientation="vertical"
-        android:layout_width="375dp"
-        android:layout_gravity="center"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="15dp"
-        android:background="@drawable/edit_text_transparent">
-
-
+    <!-- Scrollable Content -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
 
         <LinearLayout
-            android:orientation="horizontal"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content">
-
-            <TextView
-                android:id="@+id/tvOrderNumberTxt"
-                android:layout_width="280dp"
-                android:layout_height="wrap_content"
-                android:text="Order Number"
-                android:textColor="#FFFFFF"
-                android:textStyle="bold"/>
-
-            <TextView
-                android:id="@+id/tvOrderNumber"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="#MH1042"
-                android:textColor="#FFFFFF"
-                android:textStyle="bold"/>
-
-        </LinearLayout>
-
-        <LinearLayout
-            android:orientation="horizontal"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content">
-
-            <TextView
-                android:id="@+id/tvPaymentMethod"
-                android:layout_width="280dp"
-                android:layout_height="wrap_content"
-                android:text="Paid with Visa •••• 4242"
-                android:textColor="#FFFFFF"
-                />
-
-            <TextView
-                android:id="@+id/tvPriceOC"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="₱330.00"
-                android:textColor="#FFFFFF"
-                />
-
-        </LinearLayout>
-
-
-    </LinearLayout>
-
-
-
-    <LinearLayout
-        android:orientation="vertical"
-        android:layout_width="380dp"
-        android:layout_gravity="center"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="20dp"
-        android:padding="20sp"
-        android:background="@drawable/menu_bg">
-
-        <TextView
-            android:id="@+id/tvEarnedPoints"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="You Earned 6 points"
-            android:textColor="#496B45"
-            android:textStyle="bold"/>
+            android:orientation="vertical"
+            android:paddingBottom="20dp">
 
-        <LinearLayout
-            android:orientation="horizontal"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content">
-
-            <TextView
-                android:id="@+id/tvNewPointsTxt"
-                android:layout_width="280dp"
-                android:layout_height="wrap_content"
-                android:text="New Points Balance"
-                android:textColor="#496B45"
-                android:textStyle="bold"/>
+            <ImageView
+                android:id="@+id/ivConfirm"
+                android:layout_width="72dp"
+                android:layout_height="72dp"
+                android:src="@drawable/baseline_check_circle_outline_24"
+                android:layout_gravity="center"
+                android:layout_marginTop="30dp"
+                app:tint="#FFCAD9" />
 
             <TextView
-                android:id="@+id/tvNewPoints"
+                android:id="@+id/tvGreetUserOC"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="146 pts"
-                android:textColor="#496B45"
-                android:textStyle="bold"/>
+                android:layout_gravity="center"
+                android:layout_marginTop="15dp"
+                android:fontFamily="@font/kaushan_script"
+                android:text="Thanks, User!"
+                android:textColor="#FFFFFF"
+                android:textSize="36sp" />
+
+            <TextView
+                android:id="@+id/tvSloganOrderConfirm"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Your order is in. Prepare for the best matcha you’ll ever taste."
+                android:layout_marginTop="10dp"
+                android:layout_marginHorizontal="20dp"
+                android:gravity="center"
+                android:textColor="#FFFFFF"
+                android:textSize="15sp"/>
+
+            <!-- Order Info Card -->
+            <LinearLayout
+                android:orientation="vertical"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="20dp"
+                android:padding="16dp"
+                android:background="@drawable/menu_bg">
+
+                <LinearLayout
+                    android:orientation="horizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        android:id="@+id/tvOrderNumberTxt"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Order Number"
+                        android:textColor="#2C412A"
+                        android:textSize="15sp"
+                        android:textStyle="bold"/>
+
+                    <TextView
+                        android:id="@+id/tvOrderNumber"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="#MH1042"
+                        android:textColor="#2C412A"
+                        android:textSize="15sp"
+                        android:textStyle="bold"/>
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:orientation="horizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        android:id="@+id/tvPaymentMethod"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Paid with Visa •••• 4242"
+                        android:textColor="#496B45"
+                        android:textSize="14sp"/>
+
+                    <TextView
+                        android:id="@+id/tvPriceOC"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="₱330.00"
+                        android:textColor="#2C412A"
+                        android:textSize="15sp"
+                        android:textStyle="bold"/>
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <!-- Earned Points Card -->
+            <LinearLayout
+                android:orientation="vertical"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="15dp"
+                android:padding="16dp"
+                android:background="@drawable/menu_bg">
+
+                <TextView
+                    android:id="@+id/tvEarnedPoints"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="You Earned 6 points"
+                    android:textColor="#2C412A"
+                    android:textSize="16sp"
+                    android:textStyle="bold"/>
+
+                <LinearLayout
+                    android:orientation="horizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        android:id="@+id/tvNewPointsTxt"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="New Points Balance"
+                        android:textColor="#496B45"
+                        android:textSize="14sp"
+                        android:textStyle="bold"/>
+
+                    <TextView
+                        android:id="@+id/tvNewPoints"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="146 pts"
+                        android:textColor="#2C412A"
+                        android:textSize="15sp"
+                        android:textStyle="bold"/>
+
+                </LinearLayout>
+
+            </LinearLayout>
 
         </LinearLayout>
 
-    </LinearLayout>
+    </ScrollView>
 
+    <!-- Fixed Action & Navigation -->
     <Button
         android:id="@+id/btnBckHomeOC"
         android:layout_width="match_parent"
         android:layout_height="50dp"
-        android:layout_margin="20dp"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginVertical="20dp"
         android:text="Back To Home"
         android:textColor="#2C412A"
-        android:backgroundTint="#FFCAD9"
-        />
-
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1" />
+        android:backgroundTint="#FFCAD9" />
 
     <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/bottomNavigation"
@@ -196,4 +219,5 @@
         app:itemIconTint="#FFFFFF"
         app:itemTextColor="#FFFFFF"
         app:itemRippleColor="#F5B1C0"/>
+
 </LinearLayout>

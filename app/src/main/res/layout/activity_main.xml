@@ -9,31 +9,26 @@
     android:background="@drawable/gradient_background"
     tools:context=".MainActivity">
 
-
-
+    <!-- Top Header -->
     <LinearLayout
         android:orientation="horizontal"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:gravity="center_vertical"
         android:layout_marginTop="15dp"
-        android:padding="10dp">
+        android:padding="12dp">
 
         <TextView
             android:id="@+id/tvLogin"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Log in"
-            android:layout_margin="10dp"
-            android:textSize="25sp"
-            android:textColor="#FFFFFF"
-            />
+            android:layout_marginStart="10dp"
+            android:text="Login"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF" />
 
     </LinearLayout>
-
-
-
-
-
 
     <View
         android:layout_width="match_parent"
@@ -42,95 +37,114 @@
         android:layout_marginBottom="10dp"
         android:background="#FFFFFF" />
 
-    <ImageView
-        android:id="@+id/ivLogo"
-        android:layout_width="150dp"
-        android:layout_height="150dp"
-        android:layout_gravity="center"
-        android:src="@drawable/midoree_logo"/>
-
-    <TextView
-        android:id="@+id/tvMidoree"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:layout_marginHorizontal="20dp"
-        android:fontFamily="@font/pacifico"
-        android:text="Midoree"
-        android:textColor="#FFCAD9"
-        android:textSize="25sp" />
-
-
-    <TextView
-        android:id="@+id/tvEmailTxt"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Email:"
-        android:layout_marginTop="20dp"
-        android:layout_marginStart="20dp"
-        android:textColor="#FFFFFF"/>
-
-    <EditText
-        android:id="@+id/etEmailInput"
+    <!-- Scrollable Body -->
+    <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="50dp"
-        android:layout_marginHorizontal="20dp"
-        android:hint="Enter Your Email"
-        android:textColorHint="#FFFFFF"
-        android:background="@drawable/edit_text_transparent"
-        android:inputType="textEmailAddress"
-        android:textColor="#FFFFFF"
-        />
+        android:layout_height="0dp"
+        android:layout_weight="1">
 
-    <TextView
-        android:id="@+id/tvPasswdTxt"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Password:"
-        android:layout_marginTop="20dp"
-        android:layout_marginStart="20dp"
-        android:textColor="#FFFFFF"/>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="20dp">
 
-    <EditText
-        android:id="@+id/etPasswdInput"
-        android:layout_width="match_parent"
-        android:layout_height="50dp"
-        android:layout_marginHorizontal="20dp"
-        android:hint="Enter Your Password"
-        android:textColorHint="#FFFFFF"
-        android:background="@drawable/edit_text_transparent"
-        android:inputType="textPassword"
-        android:textColor="#FFFFFF"
-        />
+            <ImageView
+                android:id="@+id/ivLogo"
+                android:layout_width="130dp"
+                android:layout_height="130dp"
+                android:layout_gravity="center"
+                android:layout_marginTop="10dp"
+                android:src="@drawable/midoree_logo"/>
 
-    <Button
-        android:id="@+id/btnLogin"
-        android:layout_width="match_parent"
-        android:layout_height="50dp"
-        android:layout_margin="20dp"
-        android:text="Login"
-        android:textColor="#2C412A"
-        android:backgroundTint="#FFCAD9"
-        />
+            <TextView
+                android:id="@+id/tvMidoree"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:fontFamily="@font/pacifico"
+                android:text="Midoree"
+                android:textColor="#FFCAD9"
+                android:textSize="28sp" />
 
-    <TextView
-        android:id="@+id/tvNewToMido"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
-        android:text="New To Midoree?"
-        android:layout_gravity="center"
-        android:textColor="#FFFFFF"/>
+            <!-- Email Input -->
+            <TextView
+                android:id="@+id/tvEmailTxt"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Email:"
+                android:layout_marginTop="20dp"
+                android:layout_marginHorizontal="20dp"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold" />
 
-    <Button
-        android:id="@+id/btnCreateAcc"
-        android:layout_width="match_parent"
-        android:layout_height="50dp"
-        android:layout_marginTop="10dp"
-        android:layout_marginHorizontal="20dp"
-        android:text="Create an Account"
-        android:textColor="#2C412A"
-        android:backgroundTint="#FFFFFF"
-        />
+            <EditText
+                android:id="@+id/etEmailInput"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="6dp"
+                android:hint="Enter your email address"
+                android:textColorHint="#FFCAD9"
+                android:background="@drawable/edit_text_transparent"
+                android:inputType="textEmailAddress"
+                android:textColor="#FFFFFF" />
+
+            <!-- Password Input -->
+            <TextView
+                android:id="@+id/tvPasswdTxt"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Password:"
+                android:layout_marginTop="16dp"
+                android:layout_marginHorizontal="20dp"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/etPasswdInput"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="6dp"
+                android:hint="Enter your password"
+                android:textColorHint="#FFCAD9"
+                android:background="@drawable/edit_text_transparent"
+                android:inputType="textPassword"
+                android:textColor="#FFFFFF" />
+
+            <!-- Login Button -->
+            <Button
+                android:id="@+id/btnLogin"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="25dp"
+                android:text="Login"
+                android:textColor="#2C412A"
+                android:backgroundTint="#FFCAD9" />
+
+            <TextView
+                android:id="@+id/tvNewToMido"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="New To Midoree?"
+                android:layout_gravity="center"
+                android:textColor="#FFFFFF" />
+
+            <Button
+                android:id="@+id/btnCreateAcc"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="10dp"
+                android:layout_marginHorizontal="20dp"
+                android:text="Create an Account"
+                android:textColor="#2C412A"
+                android:backgroundTint="#FFFFFF" />
+
+        </LinearLayout>
+
+    </ScrollView>
 
 </LinearLayout>

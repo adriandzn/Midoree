@@ -6,21 +6,21 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-
     android:background="@drawable/gradient_background"
     tools:context=".home">
 
+    <!-- Top Header -->
     <TextView
         android:id="@+id/tvMidoreeHome"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="20dp"
-        android:layout_marginTop="30dp"
-        android:layout_marginBottom="20dp"
+        android:layout_marginTop="25dp"
+        android:layout_marginBottom="10dp"
         android:fontFamily="@font/kaushan_script"
         android:text="Midoree"
         android:textColor="#FFCAD9"
-        android:textSize="25sp"
+        android:textSize="30sp"
         android:textStyle="italic" />
 
     <View
@@ -30,102 +30,114 @@
         android:layout_marginBottom="10dp"
         android:background="#FFFFFF" />
 
-    <TextView
-        android:id="@+id/tvUserTitleHome"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="20dp"
-        android:layout_marginTop="20dp"
-        android:fontFamily="@font/kaushan_script"
-        android:text="Hi, User"
-        android:textColor="#FFFFFF"
-        android:textSize="30sp"
-        android:textStyle="italic" />
-
-    <LinearLayout
-        android:id="@+id/llPointsContainer"
-        android:orientation="horizontal"
+    <!-- Scrollable Content -->
+    <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:padding="10dp"
-        android:layout_marginHorizontal="20dp"
-        android:layout_marginTop="20dp"
-        android:background="@drawable/points_bg">
+        android:layout_height="0dp"
+        android:layout_weight="1">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center_vertical">
+            android:orientation="vertical"
+            android:paddingBottom="20dp">
 
             <TextView
-                android:id="@+id/tvYourPoints"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="Your points"
-                android:textColor="#FFFFFF"
-                android:textSize="12sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/tvPoints"
+                android:id="@+id/tvUserTitleHome"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="240 pts"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="10dp"
+                android:fontFamily="@font/pacifico"
+                android:text="Hi, User"
                 android:textColor="#FFFFFF"
-                android:textSize="12sp"
+                android:textSize="28sp" />
+
+            <LinearLayout
+                android:id="@+id/llPointsContainer"
+                android:orientation="horizontal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="14dp"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="15dp"
+                android:background="@drawable/points_bg">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        android:id="@+id/tvYourPoints"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Your points"
+                        android:textColor="#FFFFFF"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvPoints"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="240 pts"
+                        android:textColor="#FFFFFF"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <ImageView
+                android:id="@+id/ivHomePhoto"
+                android:layout_width="match_parent"
+                android:layout_height="150dp"
+                android:layout_marginTop="20dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/barista"/>
+
+            <TextView
+                android:id="@+id/tvSloganHome"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="I feel like going for some matcha right now."
+                android:layout_marginTop="15dp"
+                android:layout_marginHorizontal="20dp"
+                android:layout_gravity="center"
+                android:textColor="#FFFFFF"
+                android:textSize="16sp"
                 android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvSlogan2Home"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Order some hand-whisked matcha and freshly baked pastries."
+                android:layout_marginTop="8dp"
+                android:layout_marginHorizontal="20dp"
+                android:layout_gravity="center"
+                android:gravity="center"
+                android:textColor="#F5B1C0"
+                android:textSize="14sp" />
 
         </LinearLayout>
 
+    </ScrollView>
 
-
-
-    </LinearLayout>
-
-    <ImageView
-        android:id="@+id/ivHomePhoto"
-        android:layout_width="match_parent"
-        android:layout_height="150dp"
-        android:layout_marginTop="10dp"
-        android:src="@drawable/barista"/>
-
-    <TextView
-        android:id="@+id/tvSloganHome"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="I feel like going for some matcha right now."
-        android:layout_marginTop="10dp"
-        android:layout_marginHorizontal="20dp"
-        android:layout_gravity="center"
-        android:textColor="#FFFFFF"/>
-
-    <TextView
-        android:id="@+id/tvSlogan2Home"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Order some hand-whisked matcha and freshly baked pastries."
-        android:layout_marginTop="10dp"
-        android:layout_marginHorizontal="20dp"
-        android:layout_gravity="center"
-        android:gravity="center"
-        android:textColor="#F5B1C0"/>
-
+    <!-- Fixed Action & Navigation -->
     <Button
         android:id="@+id/btnExpMenuHome"
         android:layout_width="match_parent"
         android:layout_height="50dp"
-        android:layout_margin="20dp"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginVertical="20dp"
         android:text="Explore Menu"
         android:textColor="#2C412A"
-        android:backgroundTint="#FFCAD9"
-        />
-
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1" />
+        android:backgroundTint="#FFCAD9" />
 
     <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/bottomNavigation"
@@ -137,6 +149,5 @@
         app:itemIconTint="#FFFFFF"
         app:itemTextColor="#FFFFFF"
         app:itemRippleColor="#F5B1C0"/>
-
 
 </LinearLayout>
