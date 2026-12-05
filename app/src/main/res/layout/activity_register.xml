@@ -259,7 +259,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="50dp"
                         android:layout_marginTop="6dp"
-                        android:hint="MM-DD-YYYY"
+                        android:hint="Date of Birth"
                         android:textColorHint="#FFCAD9"
                         android:background="@drawable/edit_text_transparent"
                         android:focusable="false"
