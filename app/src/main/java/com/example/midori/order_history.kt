@@ -26,9 +26,7 @@ class order_history : AppCompatActivity() {
 
         // Back Button
         val btnArrow = findViewById<ImageButton>(R.id.btnArrow)
-
         btnArrow.setOnClickListener {
-            startActivity(Intent(this, UserInformation::class.java))
             finish()
         }
 
