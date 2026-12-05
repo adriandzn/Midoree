@@ -97,6 +97,7 @@ class menu : AppCompatActivity() {
                     val item = document.toObject(MenuItem::class.java).copy(id = document.id)
                     menuList.add(item)
                 }
+                // Passes the list to the adapter
                 menuAdapter.updateData(menuList)
             }
             .addOnFailureListener { e ->

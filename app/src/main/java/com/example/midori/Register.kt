@@ -30,13 +30,6 @@ class Register : AppCompatActivity() {
         val btnCreateAccRg = findViewById<Button>(R.id.btnCreateAccRg)
         val btnLoginRg = findViewById<ImageButton>(R.id.btnArrow)
 
-        // Checks if an authenticated user is logged in
-        if (auth.currentUser == null) {
-            startActivity(Intent(this, MainActivity::class.java))
-            finish()
-            return
-        }
-
         btnCreateAccRg.setOnClickListener {
 
             val firstName = etFirstName.text.toString().trim()
@@ -101,7 +94,8 @@ class Register : AppCompatActivity() {
                                     "firstName" to firstName,
                                     "lastName" to lastName,
                                     "birthday" to birthday,
-                                    "telephoneNumber" to telephone
+                                    "telephoneNumber" to telephone,
+                                    "pointsBalance" to 0
                                 )
 
                                 // Save user information to Firestore
