@@ -137,20 +137,20 @@ class order_details : AppCompatActivity() {
 
         // Change Quantity
         tvQuantityCount.text = quantity.toString()
-            // MINUS
-            btnMinus.setOnClickListener {
-                if (quantity > 1) {
-                    quantity--
-                    tvQuantityCount.text = quantity.toString()
-                    updateCalculatedPrice()
-                }
-            }
-            // ADD
-            btnPlus.setOnClickListener {
-                quantity++
+        // MINUS
+        btnMinus.setOnClickListener {
+            if (quantity > 1) {
+                quantity--
                 tvQuantityCount.text = quantity.toString()
                 updateCalculatedPrice()
             }
+        }
+        // ADD
+        btnPlus.setOnClickListener {
+            quantity++
+            tvQuantityCount.text = quantity.toString()
+            updateCalculatedPrice()
+        }
 
 
         // Default selections

@@ -99,18 +99,13 @@ class order_history : AppCompatActivity() {
                     return@addOnSuccessListener
                 }
 
-                // Sort documents descending (latest orders first)
+                // Sort documents descending by orderDate (latest orders first)
                 val sortedDocs = result.documents.sortedByDescending { doc ->
-                    val timestamp = doc.getLong("timestamp")
-                    if (timestamp != null) {
-                        timestamp
-                    } else {
-                        val dateStr = doc.getString("orderDate") ?: ""
-                        try {
-                            SimpleDateFormat("MMMM d, yyyy, h:mm a", Locale.getDefault()).parse(dateStr)?.time ?: 0L
-                        } catch (e: Exception) {
-                            0L
-                        }
+                    val dateStr = doc.getString("orderDate") ?: ""
+                    try {
+                        SimpleDateFormat("MMMM d, yyyy, h:mm a", Locale.getDefault()).parse(dateStr)?.time ?: 0L
+                    } catch (e: Exception) {
+                        0L
                     }
                 }
 

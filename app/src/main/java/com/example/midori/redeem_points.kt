@@ -38,7 +38,6 @@ class redeem_points : AppCompatActivity() {
             return
         }
 
-        // Bind item points TextViews
         val tvButterCroissantPoints = findViewById<TextView>(R.id.tvButterCroissantPoints)
         val tvWhiteChocoMatchaCookiePoints = findViewById<TextView>(R.id.tvWhiteChocoMatchaCookiePoints)
         val tvChocolateChunkCookiePoints = findViewById<TextView>(R.id.tvChocolateChunkCookiePoints)
@@ -46,7 +45,7 @@ class redeem_points : AppCompatActivity() {
         val tvMatchaBasqueCheesecakePoints = findViewById<TextView>(R.id.tvMatchaBasqueCheesecakePoints)
         val tvPistachioMatchaTiramisuPoints = findViewById<TextView>(R.id.tvPistachioMatchaTiramisuPoints)
 
-        // Populate item points from Kotlin configuration
+        // Update display of points required per item
         tvButterCroissantPoints.text = "${RedeemPointsConfig.BUTTER_CROISSANT} points"
         tvWhiteChocoMatchaCookiePoints.text = "${RedeemPointsConfig.WHITE_CHOCOLATE_MATCHA_COOKIE} points"
         tvChocolateChunkCookiePoints.text = "${RedeemPointsConfig.CHOCOLATE_CHUNK_COOKIE} points"
