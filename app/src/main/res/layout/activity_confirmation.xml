@@ -63,7 +63,7 @@
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
                 android:layout_marginTop="15dp"
-                android:fontFamily="@font/kaushan_script"
+                android:fontFamily="@font/pacifico"
                 android:text="Thanks, User!"
                 android:textColor="#FFFFFF"
                 android:textSize="36sp" />

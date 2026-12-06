@@ -55,10 +55,10 @@ class redeem_item : AppCompatActivity() {
         val tvRemainingBalanceRI = findViewById<TextView>(R.id.tvRemainingBalanceRI)
         val btnRedeemPoints = findViewById<Button>(R.id.btnRedeemPoints)
 
-        // Set UI values
+        // Display item details
         tvItemNameRI.text = itemName
         tvItemSummaryRI.text = "1 item · $pointsCost points"
-        tvPointsToRedeemRI.text = "$pointsCost Points"
+        tvPointsToRedeemRI.text = "- $pointsCost Points"
 
         val imageResId = resources.getIdentifier(itemImage, "drawable", packageName)
         if (imageResId != 0) {
@@ -116,6 +116,8 @@ class redeem_item : AppCompatActivity() {
                     .add(orderData)
                     .addOnSuccessListener { documentReference ->
                         val orderId = documentReference.id
+
+                        // Deduct user's points
                         val newPoints = userPoints - pointsCost
                         db.collection("users").document(currentUser.uid)
                             .update("pointsBalance", newPoints)
@@ -175,6 +177,8 @@ class redeem_item : AppCompatActivity() {
         }
     }
 
+
+    // Display the available points and remaining balance
     private fun updatePointsSummary(
         tvAvailablePointsRI: TextView,
         tvRemainingBalanceRI: TextView

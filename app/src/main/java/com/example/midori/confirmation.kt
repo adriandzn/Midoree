@@ -101,10 +101,6 @@ class confirmation : AppCompatActivity() {
     }
 
     private fun formatPrice(price: Double): String {
-        return if (price % 1.0 == 0.0) {
-            "₱${price.toInt()}.00"
-        } else {
-            "₱${"%.2f".format(price)}"
-        }
+        return "₱${"%.2f".format(price)}"
     }
 }

@@ -38,6 +38,7 @@ class redeem_points : AppCompatActivity() {
             return
         }
 
+        // Update display of points required per item
         val tvButterCroissantPoints = findViewById<TextView>(R.id.tvButterCroissantPoints)
         val tvWhiteChocoMatchaCookiePoints = findViewById<TextView>(R.id.tvWhiteChocoMatchaCookiePoints)
         val tvChocolateChunkCookiePoints = findViewById<TextView>(R.id.tvChocolateChunkCookiePoints)
@@ -45,7 +46,6 @@ class redeem_points : AppCompatActivity() {
         val tvMatchaBasqueCheesecakePoints = findViewById<TextView>(R.id.tvMatchaBasqueCheesecakePoints)
         val tvPistachioMatchaTiramisuPoints = findViewById<TextView>(R.id.tvPistachioMatchaTiramisuPoints)
 
-        // Update display of points required per item
         tvButterCroissantPoints.text = "${RedeemPointsConfig.BUTTER_CROISSANT} points"
         tvWhiteChocoMatchaCookiePoints.text = "${RedeemPointsConfig.WHITE_CHOCOLATE_MATCHA_COOKIE} points"
         tvChocolateChunkCookiePoints.text = "${RedeemPointsConfig.CHOCOLATE_CHUNK_COOKIE} points"
@@ -53,10 +53,12 @@ class redeem_points : AppCompatActivity() {
         tvMatchaBasqueCheesecakePoints.text = "${RedeemPointsConfig.MATCHA_BASQUE_CHEESECAKE} points"
         tvPistachioMatchaTiramisuPoints.text = "${RedeemPointsConfig.PISTACHIO_MATCHA_TIRAMISU} points"
 
+
         // Load points from Firestore
         loadUserPoints()
 
-        // Setup card click listeners to redirect to redeem_item
+
+        // Item cards
         val cardButterCroissant = findViewById<LinearLayout>(R.id.cardButterCroissant)
         val cardMatchaCookie = findViewById<LinearLayout>(R.id.cardMatchaCookie)
         val cardChocolateChunkCookie = findViewById<LinearLayout>(R.id.cardChocolateChunkCookie)
@@ -88,6 +90,7 @@ class redeem_points : AppCompatActivity() {
             openRedeemItem("Pistachio Matcha Tiramisu", "pistachio_matcha_tiramisu", RedeemPointsConfig.PISTACHIO_MATCHA_TIRAMISU)
         }
 
+
         // Nav Bar
         val bottomNavigation = findViewById<BottomNavigationView>(R.id.bottomNavigation)
         bottomNavigation.selectedItemId = R.id.nav_points
@@ -116,11 +119,8 @@ class redeem_points : AppCompatActivity() {
         }
     }
 
-    override fun onResume() {
-        super.onResume()
-        loadUserPoints()
-    }
 
+    // Loads user points
     private fun loadUserPoints() {
         val currentUser = auth.currentUser ?: return
         val tvAvailablePoints = findViewById<TextView>(R.id.tvAvailablePoints)
@@ -135,6 +135,8 @@ class redeem_points : AppCompatActivity() {
             }
     }
 
+
+    // Pass item details to redeem item page depending on the item clicked
     private fun openRedeemItem(itemName: String, itemImage: String, pointsCost: Int) {
         val intent = Intent(this, redeem_item::class.java).apply {
             putExtra("item_name", itemName)
