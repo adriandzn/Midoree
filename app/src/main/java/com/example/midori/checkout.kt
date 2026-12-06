@@ -28,6 +28,7 @@ class checkout : AppCompatActivity() {
 
     private var selectedPaymentMethod: String = "Online Wallet"
 
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_checkout)
@@ -51,60 +52,74 @@ class checkout : AppCompatActivity() {
         val llOnlineWalletContainer = findViewById<LinearLayout>(R.id.llOnlineWalletContainer)
         val llCardPaymentContainer = findViewById<LinearLayout>(R.id.llCardPaymentContainer)
 
-        // Default selection
-        rbOnlineWallet.isChecked = true
-        rbCardPayment.isChecked = false
-        selectedPaymentMethod = "Online Wallet"
 
-        llOnlineWalletContainer.setOnClickListener {
+        // PAYMENT METHOD
+            // Default selection
             rbOnlineWallet.isChecked = true
             rbCardPayment.isChecked = false
             selectedPaymentMethod = "Online Wallet"
-        }
 
-        rbOnlineWallet.setOnClickListener {
-            rbOnlineWallet.isChecked = true
-            rbCardPayment.isChecked = false
-            selectedPaymentMethod = "Online Wallet"
-        }
+            // Online Wallet
+                llOnlineWalletContainer.setOnClickListener {
+                    rbOnlineWallet.isChecked = true
+                    rbCardPayment.isChecked = false
+                    selectedPaymentMethod = "Online Wallet"
+                }
+                rbOnlineWallet.setOnClickListener {
+                    rbOnlineWallet.isChecked = true
+                    rbCardPayment.isChecked = false
+                    selectedPaymentMethod = "Online Wallet"
+                }
 
-        llCardPaymentContainer.setOnClickListener {
-            rbOnlineWallet.isChecked = false
-            rbCardPayment.isChecked = true
-            selectedPaymentMethod = "Card"
-        }
+            // Card Payment
+                llCardPaymentContainer.setOnClickListener {
+                    rbOnlineWallet.isChecked = false
+                    rbCardPayment.isChecked = true
+                    selectedPaymentMethod = "Card"
+                }
+                rbCardPayment.setOnClickListener {
+                    rbOnlineWallet.isChecked = false
+                    rbCardPayment.isChecked = true
+                    selectedPaymentMethod = "Card"
+                }
 
-        rbCardPayment.setOnClickListener {
-            rbOnlineWallet.isChecked = false
-            rbCardPayment.isChecked = true
-            selectedPaymentMethod = "Card"
-        }
 
         // Populate Order Summary
         displayOrderSummary()
 
-        // Place Order Button Listener
+
+        // PLACE ORDER
         val btnPlaceOrder = findViewById<Button>(R.id.btnPlaceOrder)
         btnPlaceOrder.setOnClickListener {
+            // Retrieve cart items
             val items = CartManager.getItems()
+
+            // Check if bag is empty
             if (items.isEmpty()) {
                 Toast.makeText(this, "Your bag is empty!", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
 
+            // Check if user is authenticated before placing order
             val userId = auth.currentUser?.uid
             if (userId == null) {
                 Toast.makeText(this, "User not authenticated", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
 
+            // Disable place order button while order is processing
             btnPlaceOrder.isEnabled = false
 
+
+            // Calculate total amount
             val totalAmount = CartManager.getTotalAmount()
-            // Points earned: every 10 pesos = 1 pt
+            // Calculate points earned: every 10 pesos = 1 pt
             val pointsEarned = (totalAmount / 10).toInt()
+            // Generate the order date
             val orderDate = SimpleDateFormat("MMMM d, yyyy, h:mm a", Locale.getDefault()).format(Date())
 
+
+            // Prepare itemsList, which will be stored in Firestore
             val itemsList = items.map { item ->
                 hashMapOf(
                     "foodName" to item.foodName,
@@ -120,6 +135,7 @@ class checkout : AppCompatActivity() {
                 )
             }
 
+            // Save the order in Firestore "orders" collection
             val orderData = hashMapOf(
                 "userId" to userId,
                 "orderDate" to orderDate,
@@ -131,7 +147,6 @@ class checkout : AppCompatActivity() {
                 "pointsUsed" to ""
             )
 
-            // Save order in Firestore "orders" collection
             db.collection("orders")
                 .add(orderData)
                 .addOnSuccessListener { documentReference ->
@@ -160,6 +175,7 @@ class checkout : AppCompatActivity() {
                 }
         }
 
+
         // NavBar
         val bottomNavigation = findViewById<BottomNavigationView>(R.id.bottomNavigation)
         bottomNavigation.selectedItemId = R.id.nav_menu
@@ -186,14 +202,21 @@ class checkout : AppCompatActivity() {
         }
     }
 
+
+    // Display summary of each item
     private fun displayOrderSummary() {
         val llOrderItemsContainer = findViewById<LinearLayout>(R.id.llOrderItemsContainer)
         val tvTotal = findViewById<TextView>(R.id.tvTotal)
         val btnPlaceOrder = findViewById<Button>(R.id.btnPlaceOrder)
 
+        // Clear existing items first
         llOrderItemsContainer.removeAllViews()
 
+        // Retrieve cart items from CartManager
         val items = CartManager.getItems()
+
+
+        // When cart is empty
         if (items.isEmpty()) {
             val emptyTv = TextView(this).apply {
                 text = "Your bag is currently empty."
@@ -207,6 +230,7 @@ class checkout : AppCompatActivity() {
             return
         }
 
+        // When cart has items
         for ((index, item) in items.withIndex()) {
             // Container for item name + price + delete button
             val itemRowLayout = LinearLayout(this).apply {
@@ -238,6 +262,7 @@ class checkout : AppCompatActivity() {
                 textSize = 16f
             }
 
+            // Functional delete item from cart
             val btnDelete = TextView(this).apply {
                 text = "✕"
                 setTextColor(Color.parseColor("#FFCAD9"))
@@ -279,6 +304,8 @@ class checkout : AppCompatActivity() {
         btnPlaceOrder.text = "Place order · $formattedTotal"
     }
 
+
+    // Format Price
     private fun formatPrice(price: Double): String {
         return if (price % 1.0 == 0.0) {
             "₱${price.toInt()}.00"
@@ -286,6 +313,7 @@ class checkout : AppCompatActivity() {
             "₱${"%.2f".format(price)}"
         }
     }
+
 
     private fun dpToPx(dp: Int): Int {
         val density = resources.displayMetrics.density

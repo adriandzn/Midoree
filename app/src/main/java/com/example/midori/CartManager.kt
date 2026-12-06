@@ -27,6 +27,8 @@ data class CartItem(
     val totalPrice: Double
         get() = unitPrice * quantity
 
+
+    // For displaying the summary of each item during checkout
     fun getOptionsSummary(): String {
         val options = mutableListOf<String>()
         if (size.isNotEmpty()) options.add(size)
