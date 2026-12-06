@@ -52,24 +52,14 @@ class UserInformation : AppCompatActivity() {
             showEditDialog(tvFirstName, tvLastName, tvBirthday, tvTelephone, tvUserTitle)
         }
 
-        //Delete user account
-        btnDelete.setOnClickListener {
-            showDeleteDialog()
+        // Log out user account
+        btnLogoutUI.setOnClickListener {
+            showLogoutDialog()
         }
 
-        btnLogoutUI.setOnClickListener {
-            // Sign out the user from Firebase
-            auth.signOut()
-
-            Toast.makeText(
-                this,
-                "Logged out successfully!",
-                Toast.LENGTH_SHORT
-            ).show()
-
-            val intent = Intent(this, MainActivity::class.java)
-            startActivity(intent)
-            finish()
+        // Delete user account
+        btnDelete.setOnClickListener {
+            showDeleteDialog()
         }
 
 
@@ -124,7 +114,7 @@ class UserInformation : AppCompatActivity() {
         tvUserTitle: TextView
     ) {
 
-        val userId = auth.currentUser!!.uid
+        val userId = auth.currentUser?.uid ?: return
 
         db.collection("users")
             .document(userId)
@@ -136,8 +126,8 @@ class UserInformation : AppCompatActivity() {
                     val lastName = document.getString("lastName") ?: ""
                     tvFirstName.text = firstName
                     tvLastName.text = lastName
-                    tvBirthday.text = "${document.getString("birthday") ?: ""}"
-                    tvTelephone.text = "${document.getString("telephoneNumber") ?: ""}"
+                    tvBirthday.text = document.getString("birthday") ?: ""
+                    tvTelephone.text = document.getString("telephoneNumber") ?: ""
                     tvUserTitle.text = "Hi, $firstName $lastName"
                 } else {
                     Toast.makeText(this, "User information not found", Toast.LENGTH_SHORT).show()
@@ -213,9 +203,11 @@ class UserInformation : AppCompatActivity() {
                 "telephoneNumber" to telephone
             )
 
+            val userId = auth.currentUser?.uid ?: return@setOnClickListener
+
             // Update Firestore
             db.collection("users")
-                .document(auth.currentUser!!.uid)
+                .document(userId)
                 .update(userData)
                 .addOnSuccessListener {
                     Toast.makeText(this, "Information updated!", Toast.LENGTH_SHORT).show()
@@ -249,7 +241,7 @@ class UserInformation : AppCompatActivity() {
         // Confirm deletion
         btnConfirm.setOnClickListener {
 
-            val user = auth.currentUser!!
+            val user = auth.currentUser ?: return@setOnClickListener
 
             // Delete Firestore document
             db.collection("users").document(user.uid)
@@ -271,8 +263,30 @@ class UserInformation : AppCompatActivity() {
         }
 
         dialog.show()
+    }
 
 
+    // Display custom logout confirmation dialog
+    private fun showLogoutDialog() {
+        val dialog = Dialog(this)
+        dialog.setContentView(R.layout.dialog_logout)
+
+        val btnConfirm = dialog.findViewById<Button>(R.id.btnConfirmLogout)
+        val btnCancel = dialog.findViewById<Button>(R.id.btnCancelLogout)
+
+        btnConfirm.setOnClickListener {
+            auth.signOut()
+            Toast.makeText(this, "Logged out successfully!", Toast.LENGTH_SHORT).show()
+            val intent = Intent(this, MainActivity::class.java)
+            startActivity(intent)
+            finish()
+        }
+
+        btnCancel.setOnClickListener {
+            dialog.dismiss()
+        }
+
+        dialog.show()
     }
 
 }

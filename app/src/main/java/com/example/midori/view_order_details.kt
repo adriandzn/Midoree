@@ -34,6 +34,7 @@ class view_order_details : AppCompatActivity() {
             finish()
         }
 
+        // Get Order ID from Intent
         val orderId = intent.getStringExtra("ORDER_ID") ?: ""
         if (orderId.isEmpty()) {
             Toast.makeText(this, "Order not found", Toast.LENGTH_SHORT).show()
@@ -41,6 +42,7 @@ class view_order_details : AppCompatActivity() {
             return
         }
 
+        // Load details from Firestore
         loadOrderDetails(orderId)
 
         // Nav Bar
@@ -89,47 +91,61 @@ class view_order_details : AppCompatActivity() {
 
                 val tvTotalLabelVOD = findViewById<TextView>(R.id.tvTotalLabelVOD)
                 val tvTotalValueVOD = findViewById<TextView>(R.id.tvTotalValueVOD)
+                val llPointsRowVOD = findViewById<LinearLayout>(R.id.llPointsRowVOD)
                 val tvPointsLabelVOD = findViewById<TextView>(R.id.tvPointsLabelVOD)
                 val tvPointsValueVOD = findViewById<TextView>(R.id.tvPointsValueVOD)
                 val llOrderItemsVOD = findViewById<LinearLayout>(R.id.llOrderItemsVOD)
 
+                // Retrieve Firestore document values
                 val orderDate = document.getString("orderDate") ?: ""
                 val orderType = document.getString("orderType") ?: "regular"
                 val paymentMethod = document.getString("paymentMethod") ?: ""
                 val totalAmount = document.getDouble("totalAmount") ?: 0.0
                 val pointsEarned = document.getLong("pointsEarned")?.toInt() ?: 0
-                val pointsUsed = document.get("pointsUsed")?.toString() ?: ""
+                val pointsUsed = document.get("pointsUsed")?.toString() ?: "0"
 
-                val shortId = if (orderId.length >= 6) orderId.takeLast(6).uppercase() else orderId.uppercase()
+                // Display order number and date
+                val shortId = orderId.takeLast(6).uppercase()
                 tvOrderNumberVOD.text = "#$shortId"
                 tvOrderDateVOD.text = orderDate
 
                 val isRedeem = orderType.lowercase() == "redeem"
 
+                // Display details based on order type
                 if (isRedeem) {
                     tvOrderTypeVOD.text = "Points Redemption"
-                    tvPaymentMethodVOD.text = "Payment: Points Redemption"
+                    tvPaymentMethodVOD.visibility = View.GONE
+
                     tvTotalLabelVOD.text = "Points Used"
                     val pts = if (pointsUsed.isNotEmpty()) pointsUsed else "0"
                     tvTotalValueVOD.text = "$pts pts"
-                    tvPointsLabelVOD.text = "Points Earned"
-                    tvPointsValueVOD.text = "0 pts"
+
+                    llPointsRowVOD.visibility = View.GONE
                 } else {
                     tvOrderTypeVOD.text = "Regular Order"
-                    tvPaymentMethodVOD.text = if (paymentMethod.isNotEmpty()) "Payment: $paymentMethod" else "Payment: Cash / Wallet"
+                    tvPaymentMethodVOD.text = "Payment: $paymentMethod"
+                    tvPaymentMethodVOD.visibility = View.VISIBLE
+
                     tvTotalLabelVOD.text = "Total Paid"
                     tvTotalValueVOD.text = formatPrice(totalAmount)
-                    tvPointsLabelVOD.text = "Points Earned"
-                    tvPointsValueVOD.text = "+$pointsEarned pts"
+
+                    if (pointsEarned > 0) {
+                        tvPointsLabelVOD.text = "Points Earned"
+                        tvPointsValueVOD.text = "+$pointsEarned pts"
+                        llPointsRowVOD.visibility = View.VISIBLE
+                    } else {
+                        llPointsRowVOD.visibility = View.GONE
+                    }
                 }
 
-                // Render items
+                // Render list of items
                 llOrderItemsVOD.removeAllViews()
                 val rawItems = document.get("items") as? List<Map<String, Any>> ?: emptyList()
+
                 for (itemMap in rawItems) {
                     val foodName = itemMap["foodName"] as? String ?: "Item"
-                    val quantity = (itemMap["quantity"] as? Long)?.toInt() ?: 1
-                    val totalPrice = (itemMap["totalPrice"] as? Double) ?: ((itemMap["totalPrice"] as? Long)?.toDouble() ?: 0.0)
+                    val quantity = (itemMap["quantity"] as? Number)?.toInt() ?: 1
+                    val totalPrice = (itemMap["totalPrice"] as? Number)?.toDouble() ?: 0.0
                     val options = itemMap["options"] as? String ?: ""
 
                     val itemView = layoutInflater.inflate(R.layout.item_order_summary, llOrderItemsVOD, false)

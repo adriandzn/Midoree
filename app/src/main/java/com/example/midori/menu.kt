@@ -231,10 +231,10 @@ class menu : AppCompatActivity() {
         val itemCount = CartManager.getItemCount()
         val total = CartManager.getTotalAmount()
         if (itemCount > 0) {
-            val formattedTotal = if (total % 1.0 == 0.0) "₱ ${total.toInt()}.00" else "₱ ${"%.2f".format(total)}"
+            val formattedTotal = "₱${"%.2f".format(total)}"
             btnViewBagMenu.text = "View Bag ($itemCount item${if (itemCount > 1) "s" else ""}) · $formattedTotal"
         } else {
-            btnViewBagMenu.text = "View Bag · ₱ 0.00"
+            btnViewBagMenu.text = "View Bag · ₱0.00"
         }
     }
 }

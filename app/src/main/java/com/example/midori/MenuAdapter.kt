@@ -33,13 +33,7 @@ class MenuAdapter(
         holder.tvItemDescription.text = item.description
 
         // Format price
-        val price = item.basePrice
-        val priceStr = if (price % 1.0 == 0.0) {
-            "₱ ${price.toInt()}.00"
-        } else {
-            "₱ ${"%.2f".format(price)}"
-        }
-        holder.tvItemPrice.text = priceStr
+        holder.tvItemPrice.text = "₱${"%.2f".format(item.basePrice)}"
 
         // Resolve drawable image resource name
         val context = holder.itemView.context
