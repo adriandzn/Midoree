@@ -84,88 +84,92 @@ class view_order_details : AppCompatActivity() {
                     return@addOnSuccessListener
                 }
 
-                val tvOrderNumberVOD = findViewById<TextView>(R.id.tvOrderNumberVOD)
-                val tvOrderTypeVOD = findViewById<TextView>(R.id.tvOrderTypeVOD)
-                val tvOrderDateVOD = findViewById<TextView>(R.id.tvOrderDateVOD)
-                val tvPaymentMethodVOD = findViewById<TextView>(R.id.tvPaymentMethodVOD)
+                // Bind included item_order_history card views
+                val tvOrderNumberOH = findViewById<TextView>(R.id.tvOrderNumberOH)
+                val tvOrderBadgeOH = findViewById<TextView>(R.id.tvOrderBadgeOH)
+                val tvOrderDateOH = findViewById<TextView>(R.id.tvOrderDateOH)
+                val tvOrderItemOH = findViewById<TextView>(R.id.tvOrderItemOH)
+                val btnViewDetailsOH = findViewById<TextView>(R.id.btnViewDetailsOH)
 
-                val tvTotalLabelVOD = findViewById<TextView>(R.id.tvTotalLabelVOD)
-                val tvTotalValueVOD = findViewById<TextView>(R.id.tvTotalValueVOD)
-                val llPointsRowVOD = findViewById<LinearLayout>(R.id.llPointsRowVOD)
-                val tvPointsLabelVOD = findViewById<TextView>(R.id.tvPointsLabelVOD)
-                val tvPointsValueVOD = findViewById<TextView>(R.id.tvPointsValueVOD)
+                // Hide View Details button on the details page itself
+                btnViewDetailsOH?.visibility = View.GONE
+
+                val tvItemsSectionTitle = findViewById<TextView>(R.id.tvItemsSectionTitle)
                 val llOrderItemsVOD = findViewById<LinearLayout>(R.id.llOrderItemsVOD)
 
                 // Retrieve Firestore document values
                 val orderDate = document.getString("orderDate") ?: ""
                 val orderType = document.getString("orderType") ?: "regular"
-                val paymentMethod = document.getString("paymentMethod") ?: ""
                 val totalAmount = document.getDouble("totalAmount") ?: 0.0
-                val pointsEarned = document.getLong("pointsEarned")?.toInt() ?: 0
-                val pointsUsed = document.get("pointsUsed")?.toString() ?: "0"
-
-                // Display order number and date
-                val shortId = orderId.takeLast(6).uppercase()
-                tvOrderNumberVOD.text = "#$shortId"
-                tvOrderDateVOD.text = orderDate
+                val pointsUsed = document.get("pointsUsed")?.toString() ?: ""
+                val rawItems = document.get("items") as? List<Map<String, Any>> ?: emptyList()
 
                 val isRedeem = orderType.lowercase() == "redeem"
 
-                // Display details based on order type
+                // Populate top order card (repeating item_order_history)
+                val shortId = orderId.takeLast(6).uppercase()
+                tvOrderNumberOH.text = "#$shortId"
+                tvOrderDateOH.text = orderDate
+
                 if (isRedeem) {
-                    tvOrderTypeVOD.text = "Points Redemption"
-                    tvPaymentMethodVOD.visibility = View.GONE
-
-                    tvTotalLabelVOD.text = "Points Used"
                     val pts = if (pointsUsed.isNotEmpty()) pointsUsed else "0"
-                    tvTotalValueVOD.text = "$pts pts"
-
-                    llPointsRowVOD.visibility = View.GONE
+                    tvOrderBadgeOH.text = "$pts pts"
                 } else {
-                    tvOrderTypeVOD.text = "Regular Order"
-                    tvPaymentMethodVOD.text = "Payment: $paymentMethod"
-                    tvPaymentMethodVOD.visibility = View.VISIBLE
-
-                    tvTotalLabelVOD.text = "Total Paid"
-                    tvTotalValueVOD.text = formatPrice(totalAmount)
-
-                    if (pointsEarned > 0) {
-                        tvPointsLabelVOD.text = "Points Earned"
-                        tvPointsValueVOD.text = "+$pointsEarned pts"
-                        llPointsRowVOD.visibility = View.VISIBLE
-                    } else {
-                        llPointsRowVOD.visibility = View.GONE
-                    }
+                    tvOrderBadgeOH.text = formatPrice(totalAmount)
                 }
 
-                // Render list of items
-                llOrderItemsVOD.removeAllViews()
-                val rawItems = document.get("items") as? List<Map<String, Any>> ?: emptyList()
+                // Build items summary text for top card
+                if (rawItems.isNotEmpty()) {
+                    val firstItem = rawItems.first()
+                    val firstName = firstItem["foodName"] as? String ?: "Item"
+                    val firstQty = (firstItem["quantity"] as? Number)?.toInt() ?: 1
 
-                for (itemMap in rawItems) {
-                    val foodName = itemMap["foodName"] as? String ?: "Item"
-                    val quantity = (itemMap["quantity"] as? Number)?.toInt() ?: 1
-                    val totalPrice = (itemMap["totalPrice"] as? Number)?.toDouble() ?: 0.0
-                    val options = itemMap["options"] as? String ?: ""
-
-                    val itemView = layoutInflater.inflate(R.layout.item_order_summary, llOrderItemsVOD, false)
-                    val tvItemName = itemView.findViewById<TextView>(R.id.tvItemName)
-                    val tvItemPrice = itemView.findViewById<TextView>(R.id.tvItemPrice)
-                    val btnDelete = itemView.findViewById<TextView>(R.id.btnDelete)
-                    val tvItemOptions = itemView.findViewById<TextView>(R.id.tvItemOptions)
-
-                    tvItemName.text = "$quantity × $foodName"
-                    tvItemPrice.text = if (isRedeem) "Free" else formatPrice(totalPrice)
-                    btnDelete.visibility = View.GONE
-
-                    if (options.isNotEmpty()) {
-                        tvItemOptions.text = options
-                        tvItemOptions.visibility = View.VISIBLE
+                    val itemSummary = if (rawItems.size == 1) {
+                        "$firstQty × $firstName"
                     } else {
-                        tvItemOptions.visibility = View.GONE
+                        "$firstQty × $firstName + ${rawItems.size - 1} more"
                     }
+                    tvOrderItemOH.text = itemSummary
+                } else {
+                    tvOrderItemOH.text = "Order Items"
+                }
 
-                    llOrderItemsVOD.addView(itemView)
+                // Render list of items for regular orders
+                llOrderItemsVOD.removeAllViews()
+
+                if (!isRedeem && rawItems.isNotEmpty()) {
+                    tvItemsSectionTitle.visibility = View.VISIBLE
+                    llOrderItemsVOD.visibility = View.VISIBLE
+
+                    for (itemMap in rawItems) {
+                        val foodName = itemMap["foodName"] as? String ?: "Item"
+                        val quantity = (itemMap["quantity"] as? Number)?.toInt() ?: 1
+                        val totalPrice = (itemMap["totalPrice"] as? Number)?.toDouble() ?: 0.0
+                        val options = itemMap["options"] as? String ?: ""
+
+                        val itemView = layoutInflater.inflate(R.layout.item_order_summary, llOrderItemsVOD, false)
+                        val tvItemName = itemView.findViewById<TextView>(R.id.tvItemName)
+                        val tvItemPrice = itemView.findViewById<TextView>(R.id.tvItemPrice)
+                        val btnDelete = itemView.findViewById<TextView>(R.id.btnDelete)
+                        val tvItemOptions = itemView.findViewById<TextView>(R.id.tvItemOptions)
+
+                        tvItemName.text = "$quantity × $foodName"
+                        tvItemPrice.text = formatPrice(totalPrice)
+                        btnDelete.visibility = View.GONE
+
+                        if (options.isNotEmpty()) {
+                            tvItemOptions.text = options
+                            tvItemOptions.visibility = View.VISIBLE
+                        } else {
+                            tvItemOptions.visibility = View.GONE
+                        }
+
+                        llOrderItemsVOD.addView(itemView)
+                    }
+                } else {
+                    // Points redemption item details are already shown in the top card
+                    tvItemsSectionTitle.visibility = View.GONE
+                    llOrderItemsVOD.visibility = View.GONE
                 }
             }
             .addOnFailureListener { e ->

@@ -69,7 +69,6 @@ class order_history : AppCompatActivity() {
         }
     }
 
-
     private fun loadOrderHistory(userId: String) {
         val tvNoOrders = findViewById<TextView>(R.id.tvNoOrders)
         val llOrderHistoryContainer = findViewById<LinearLayout>(R.id.llOrderHistoryContainer)
@@ -88,7 +87,6 @@ class order_history : AppCompatActivity() {
                     tvNoOrders.visibility = View.GONE
                 }
 
-
                 // Sort orders so the latest orders come first
                 val dateFormat = SimpleDateFormat("MMMM d, yyyy, h:mm a", Locale.getDefault())
 
@@ -99,7 +97,6 @@ class order_history : AppCompatActivity() {
                     // Gets the date in milliseconds
                     date?.time ?: 0L
                 }
-
 
                 // Display order history
                 for (doc in sortedDocs) {
@@ -119,17 +116,11 @@ class order_history : AppCompatActivity() {
                     val tvOrderBadgeOH = cardView.findViewById<TextView>(R.id.tvOrderBadgeOH)
                     val tvOrderDateOH = cardView.findViewById<TextView>(R.id.tvOrderDateOH)
                     val tvOrderItemOH = cardView.findViewById<TextView>(R.id.tvOrderItemOH)
+                    val btnViewDetailsOH = cardView.findViewById<TextView>(R.id.btnViewDetailsOH)
 
                     val shortId = orderId.takeLast(6).uppercase()
                     tvOrderNumberOH.text = "#$shortId"
                     tvOrderDateOH.text = orderDate
-
-                    if (isRedeem) {
-                        val pts = if (pointsUsed.isNotEmpty()) pointsUsed else "0"
-                        tvOrderBadgeOH.text = "$pts pts"
-                    } else {
-                        tvOrderBadgeOH.text = formatPrice(totalAmount)
-                    }
 
                     // Build items summary text
                     if (rawItems.isNotEmpty()) {
@@ -147,11 +138,28 @@ class order_history : AppCompatActivity() {
                         tvOrderItemOH.text = "Order Items"
                     }
 
-                    // On click: navigate to view_order_details
-                    cardView.setOnClickListener {
-                        val intent = Intent(this, view_order_details::class.java)
-                        intent.putExtra("ORDER_ID", orderId)
-                        startActivity(intent)
+                    if (isRedeem) {
+                        val pts = if (pointsUsed.isNotEmpty()) pointsUsed else "0"
+                        tvOrderBadgeOH.text = "$pts pts"
+
+                        // Redeem orders cannot be viewed in full details
+                        btnViewDetailsOH.visibility = View.GONE
+                        cardView.setOnClickListener(null)
+                        cardView.isClickable = false
+                    } else {
+                        tvOrderBadgeOH.text = formatPrice(totalAmount)
+
+                        // Regular orders can be viewed in full details
+                        btnViewDetailsOH.visibility = View.VISIBLE
+
+                        val openDetails = {
+                            val intent = Intent(this, view_order_details::class.java)
+                            intent.putExtra("ORDER_ID", orderId)
+                            startActivity(intent)
+                        }
+
+                        cardView.setOnClickListener { openDetails() }
+                        btnViewDetailsOH.setOnClickListener { openDetails() }
                     }
 
                     llOrderHistoryContainer.addView(cardView)
