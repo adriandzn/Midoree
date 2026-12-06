@@ -4,10 +4,11 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.ImageButton
-import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
@@ -18,6 +19,8 @@ class order_history : AppCompatActivity() {
 
     private val auth = FirebaseAuth.getInstance()
     private val db = FirebaseFirestore.getInstance()
+
+    private lateinit var orderAdapter: OrderHistoryAdapter
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -36,6 +39,20 @@ class order_history : AppCompatActivity() {
         btnArrow.setOnClickListener {
             finish()
         }
+
+        // Setup RecyclerView
+        val recyclerViewOrderHistory = findViewById<RecyclerView>(R.id.recyclerViewOrderHistory)
+        recyclerViewOrderHistory.layoutManager = LinearLayoutManager(this)
+
+        orderAdapter = OrderHistoryAdapter(
+            orderList = emptyList(),
+            onItemClick = { orderId ->
+                val intent = Intent(this, view_order_details::class.java)
+                intent.putExtra("ORDER_ID", orderId)
+                startActivity(intent)
+            }
+        )
+        recyclerViewOrderHistory.adapter = orderAdapter
 
         // Load Order History from Firestore
         loadOrderHistory(currentUser.uid)
@@ -71,20 +88,21 @@ class order_history : AppCompatActivity() {
 
     private fun loadOrderHistory(userId: String) {
         val tvNoOrders = findViewById<TextView>(R.id.tvNoOrders)
-        val llOrderHistoryContainer = findViewById<LinearLayout>(R.id.llOrderHistoryContainer)
+        val recyclerViewOrderHistory = findViewById<RecyclerView>(R.id.recyclerViewOrderHistory)
 
         db.collection("orders")
             .whereEqualTo("userId", userId)
             .get()
             .addOnSuccessListener { result ->
-                llOrderHistoryContainer.removeAllViews()
-
                 // Display message when order history is empty
                 if (result.isEmpty) {
                     tvNoOrders.visibility = View.VISIBLE
+                    recyclerViewOrderHistory.visibility = View.GONE
+                    orderAdapter.updateData(emptyList())
                     return@addOnSuccessListener
                 } else {
                     tvNoOrders.visibility = View.GONE
+                    recyclerViewOrderHistory.visibility = View.VISIBLE
                 }
 
                 // Sort orders so the latest orders come first
@@ -98,79 +116,23 @@ class order_history : AppCompatActivity() {
                     date?.time ?: 0L
                 }
 
-                // Display order history
-                for (doc in sortedDocs) {
-                    val orderId = doc.id
-                    val orderDate = doc.getString("orderDate") ?: ""
-                    val orderType = doc.getString("orderType") ?: "regular"
-                    val totalAmount = doc.getDouble("totalAmount") ?: 0.0
-                    val pointsUsed = doc.get("pointsUsed")?.toString() ?: ""
-                    val rawItems = doc.get("items") as? List<Map<String, Any>> ?: emptyList()
-
-                    val isRedeem = orderType.lowercase() == "redeem"
-
-                    // Create view from item_order_history.xml
-                    val cardView = layoutInflater.inflate(R.layout.item_order_history, llOrderHistoryContainer, false)
-
-                    val tvOrderNumberOH = cardView.findViewById<TextView>(R.id.tvOrderNumberOH)
-                    val tvOrderBadgeOH = cardView.findViewById<TextView>(R.id.tvOrderBadgeOH)
-                    val tvOrderDateOH = cardView.findViewById<TextView>(R.id.tvOrderDateOH)
-                    val tvOrderItemOH = cardView.findViewById<TextView>(R.id.tvOrderItemOH)
-                    val btnViewDetailsOH = cardView.findViewById<TextView>(R.id.btnViewDetailsOH)
-
-                    val shortId = orderId.takeLast(6).uppercase()
-                    tvOrderNumberOH.text = "#$shortId"
-                    tvOrderDateOH.text = orderDate
-
-                    // Build items summary text
-                    if (rawItems.isNotEmpty()) {
-                        val firstItem = rawItems.first()
-                        val firstName = firstItem["foodName"] as? String ?: "Item"
-                        val firstQty = (firstItem["quantity"] as? Number)?.toInt() ?: 1
-
-                        val itemSummary = if (rawItems.size == 1) {
-                            "$firstQty × $firstName"
-                        } else {
-                            "$firstQty × $firstName + ${rawItems.size - 1} more"
-                        }
-                        tvOrderItemOH.text = itemSummary
-                    } else {
-                        tvOrderItemOH.text = "Order Items"
-                    }
-
-                    if (isRedeem) {
-                        val pts = if (pointsUsed.isNotEmpty()) pointsUsed else "0"
-                        tvOrderBadgeOH.text = "$pts pts"
-
-                        // Redeem orders cannot be viewed in full details
-                        btnViewDetailsOH.visibility = View.GONE
-                        cardView.setOnClickListener(null)
-                        cardView.isClickable = false
-                    } else {
-                        tvOrderBadgeOH.text = formatPrice(totalAmount)
-
-                        // Regular orders can be viewed in full details
-                        btnViewDetailsOH.visibility = View.VISIBLE
-
-                        val openDetails = {
-                            val intent = Intent(this, view_order_details::class.java)
-                            intent.putExtra("ORDER_ID", orderId)
-                            startActivity(intent)
-                        }
-
-                        cardView.setOnClickListener { openDetails() }
-                        btnViewDetailsOH.setOnClickListener { openDetails() }
-                    }
-
-                    llOrderHistoryContainer.addView(cardView)
+                // Build list of OrderHistoryItem objects
+                val orderItems = sortedDocs.map { doc ->
+                    OrderHistoryItem(
+                        orderId = doc.id,
+                        orderDate = doc.getString("orderDate") ?: "",
+                        orderType = doc.getString("orderType") ?: "regular",
+                        totalAmount = doc.getDouble("totalAmount") ?: 0.0,
+                        pointsUsed = doc.get("pointsUsed")?.toString() ?: "",
+                        items = (doc.get("items") as? List<Map<String, Any>>) ?: emptyList()
+                    )
                 }
+
+                // Update RecyclerView adapter
+                orderAdapter.updateData(orderItems)
             }
             .addOnFailureListener { e ->
                 Toast.makeText(this, "Failed to load order history: ${e.message}", Toast.LENGTH_SHORT).show()
             }
-    }
-
-    private fun formatPrice(price: Double): String {
-        return "₱${"%.2f".format(price)}"
     }
 }
