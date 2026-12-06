@@ -1,8 +1,8 @@
 package com.example.midori
 
 import android.content.Intent
-import android.graphics.Color
 import android.os.Bundle
+import android.view.View
 import android.widget.ImageButton
 import android.widget.LinearLayout
 import android.widget.TextView
@@ -69,15 +69,9 @@ class order_history : AppCompatActivity() {
         }
     }
 
-    override fun onResume() {
-        super.onResume()
-        val currentUser = auth.currentUser
-        if (currentUser != null) {
-            loadOrderHistory(currentUser.uid)
-        }
-    }
 
     private fun loadOrderHistory(userId: String) {
+        val tvNoOrders = findViewById<TextView>(R.id.tvNoOrders)
         val llOrderHistoryContainer = findViewById<LinearLayout>(R.id.llOrderHistoryContainer)
 
         db.collection("orders")
@@ -86,29 +80,28 @@ class order_history : AppCompatActivity() {
             .addOnSuccessListener { result ->
                 llOrderHistoryContainer.removeAllViews()
 
+                // Display message when order history is empty
                 if (result.isEmpty) {
-                    val emptyTv = TextView(this).apply {
-                        text = "You have no past orders."
-                        setTextColor(Color.WHITE)
-                        textSize = 15f
-                        val paddingPx = (20 * resources.displayMetrics.density).toInt()
-                        val paddingPy = (12 * resources.displayMetrics.density).toInt()
-                        setPadding(paddingPx, paddingPy, paddingPx, paddingPy)
-                    }
-                    llOrderHistoryContainer.addView(emptyTv)
+                    tvNoOrders.visibility = View.VISIBLE
                     return@addOnSuccessListener
+                } else {
+                    tvNoOrders.visibility = View.GONE
                 }
 
-                // Sort documents descending by orderDate (latest orders first)
+
+                // Sort orders so the latest orders come first
+                val dateFormat = SimpleDateFormat("MMMM d, yyyy, h:mm a", Locale.getDefault())
+
                 val sortedDocs = result.documents.sortedByDescending { doc ->
                     val dateStr = doc.getString("orderDate") ?: ""
-                    try {
-                        SimpleDateFormat("MMMM d, yyyy, h:mm a", Locale.getDefault()).parse(dateStr)?.time ?: 0L
-                    } catch (e: Exception) {
-                        0L
-                    }
+                    // Converts the text string into a Date object
+                    val date = try { dateFormat.parse(dateStr) } catch (_: Exception) { null }
+                    // Gets the date in milliseconds
+                    date?.time ?: 0L
                 }
 
+
+                // Display order history
                 for (doc in sortedDocs) {
                     val orderId = doc.id
                     val orderDate = doc.getString("orderDate") ?: ""
@@ -127,7 +120,7 @@ class order_history : AppCompatActivity() {
                     val tvOrderDateOH = cardView.findViewById<TextView>(R.id.tvOrderDateOH)
                     val tvOrderItemOH = cardView.findViewById<TextView>(R.id.tvOrderItemOH)
 
-                    val shortId = if (orderId.length >= 6) orderId.takeLast(6).uppercase() else orderId.uppercase()
+                    val shortId = orderId.takeLast(6).uppercase()
                     tvOrderNumberOH.text = "#$shortId"
                     tvOrderDateOH.text = orderDate
 
@@ -156,9 +149,8 @@ class order_history : AppCompatActivity() {
 
                     // On click: navigate to view_order_details
                     cardView.setOnClickListener {
-                        val intent = Intent(this, view_order_details::class.java).apply {
-                            putExtra("ORDER_ID", orderId)
-                        }
+                        val intent = Intent(this, view_order_details::class.java)
+                        intent.putExtra("ORDER_ID", orderId)
                         startActivity(intent)
                     }
 
@@ -171,10 +163,6 @@ class order_history : AppCompatActivity() {
     }
 
     private fun formatPrice(price: Double): String {
-        return if (price % 1.0 == 0.0) {
-            "₱${price.toInt()}.00"
-        } else {
-            "₱${"%.2f".format(price)}"
-        }
+        return "₱${"%.2f".format(price)}"
     }
 }
