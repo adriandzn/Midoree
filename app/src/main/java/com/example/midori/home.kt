@@ -3,6 +3,7 @@ package com.example.midori
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
+import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import com.google.android.material.bottomnavigation.BottomNavigationView
@@ -48,6 +49,20 @@ class home : AppCompatActivity() {
                     }
                 }
             }
+
+        // Redeem button and Points Card click listener to open redeem_points activity
+        val llPointsContainer = findViewById<LinearLayout>(R.id.llPointsContainer)
+        val btnRedeemHome = findViewById<TextView>(R.id.btnRedeemHome)
+
+        llPointsContainer.setOnClickListener {
+            val intent = Intent(this, redeem_points::class.java)
+            startActivity(intent)
+        }
+
+        btnRedeemHome.setOnClickListener {
+            val intent = Intent(this, redeem_points::class.java)
+            startActivity(intent)
+        }
 
         // Proceed to Menu
         val btnExpMenuHome = findViewById<Button>(R.id.btnExpMenuHome)
