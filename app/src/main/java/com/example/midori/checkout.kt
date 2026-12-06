@@ -1,11 +1,8 @@
 package com.example.midori
 
 import android.content.Intent
-import android.graphics.Color
-import android.graphics.Typeface
 import android.os.Bundle
-import android.view.Gravity
-import android.view.ViewGroup
+import android.view.View
 import android.widget.Button
 import android.widget.ImageButton
 import android.widget.LinearLayout
@@ -215,16 +212,10 @@ class checkout : AppCompatActivity() {
         // Retrieve cart items from CartManager
         val items = CartManager.getItems()
 
-
         // When cart is empty
         if (items.isEmpty()) {
-            val emptyTv = TextView(this).apply {
-                text = "Your bag is currently empty."
-                setTextColor(Color.WHITE)
-                textSize = 15f
-                setPadding(dpToPx(20), dpToPx(12), dpToPx(20), dpToPx(12))
-            }
-            llOrderItemsContainer.addView(emptyTv)
+            val emptyView = layoutInflater.inflate(R.layout.item_empty_cart, llOrderItemsContainer, false)
+            llOrderItemsContainer.addView(emptyView)
             tvTotal.text = "₱0.00"
             btnPlaceOrder.text = "Place order · ₱0.00"
             return
@@ -232,70 +223,30 @@ class checkout : AppCompatActivity() {
 
         // When cart has items
         for ((index, item) in items.withIndex()) {
-            // Container for item name + price + delete button
-            val itemRowLayout = LinearLayout(this).apply {
-                orientation = LinearLayout.HORIZONTAL
-                gravity = Gravity.CENTER_VERTICAL
-                layoutParams = LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT,
-                    ViewGroup.LayoutParams.WRAP_CONTENT
-                ).apply {
-                    setMargins(dpToPx(20), dpToPx(12), dpToPx(20), 0)
-                }
-            }
+            val itemView = layoutInflater.inflate(R.layout.item_order_summary, llOrderItemsContainer, false)
 
-            val tvItemName = TextView(this).apply {
-                layoutParams = LinearLayout.LayoutParams(
-                    0,
-                    ViewGroup.LayoutParams.WRAP_CONTENT,
-                    1f
-                )
-                text = "${item.quantity} × ${item.foodName}"
-                setTextColor(Color.WHITE)
-                textSize = 16f
-                setTypeface(null, Typeface.BOLD)
-            }
+            val tvItemName = itemView.findViewById<TextView>(R.id.tvItemName)
+            val tvItemPrice = itemView.findViewById<TextView>(R.id.tvItemPrice)
+            val btnDelete = itemView.findViewById<TextView>(R.id.btnDelete)
+            val tvItemOptions = itemView.findViewById<TextView>(R.id.tvItemOptions)
 
-            val tvItemPrice = TextView(this).apply {
-                text = formatPrice(item.totalPrice)
-                setTextColor(Color.WHITE)
-                textSize = 16f
-            }
+            tvItemName.text = "${item.quantity} × ${item.foodName}"
+            tvItemPrice.text = formatPrice(item.totalPrice)
 
-            // Functional delete item from cart
-            val btnDelete = TextView(this).apply {
-                text = "✕"
-                setTextColor(Color.parseColor("#FFCAD9"))
-                textSize = 18f
-                setTypeface(null, Typeface.BOLD)
-                setPadding(dpToPx(12), 0, 0, 0)
-                setOnClickListener {
-                    CartManager.removeItemAt(index)
-                    displayOrderSummary()
-                }
-            }
-
-            itemRowLayout.addView(tvItemName)
-            itemRowLayout.addView(tvItemPrice)
-            itemRowLayout.addView(btnDelete)
-            llOrderItemsContainer.addView(itemRowLayout)
-
-            // Options summary description text
             val optionsSummary = item.getOptionsSummary()
             if (optionsSummary.isNotEmpty()) {
-                val tvOptions = TextView(this).apply {
-                    layoutParams = LinearLayout.LayoutParams(
-                        ViewGroup.LayoutParams.MATCH_PARENT,
-                        ViewGroup.LayoutParams.WRAP_CONTENT
-                    ).apply {
-                        setMargins(dpToPx(20), dpToPx(4), dpToPx(20), 0)
-                    }
-                    text = optionsSummary
-                    setTextColor(Color.parseColor("#FFCAD9"))
-                    textSize = 13f
-                }
-                llOrderItemsContainer.addView(tvOptions)
+                tvItemOptions.text = optionsSummary
+                tvItemOptions.visibility = View.VISIBLE
+            } else {
+                tvItemOptions.visibility = View.GONE
             }
+
+            btnDelete.setOnClickListener {
+                CartManager.removeItemAt(index)
+                displayOrderSummary()
+            }
+
+            llOrderItemsContainer.addView(itemView)
         }
 
         val totalAmount = CartManager.getTotalAmount()
@@ -312,11 +263,5 @@ class checkout : AppCompatActivity() {
         } else {
             "₱${"%.2f".format(price)}"
         }
-    }
-
-
-    private fun dpToPx(dp: Int): Int {
-        val density = resources.displayMetrics.density
-        return (dp * density).toInt()
     }
 }
