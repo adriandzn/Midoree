@@ -34,6 +34,7 @@ class menu : AppCompatActivity() {
     private lateinit var btnPastries: Button
     private lateinit var etMenuSearchBar: EditText
 
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_menu)
@@ -148,6 +149,7 @@ class menu : AppCompatActivity() {
         }
     }
 
+
     // Retrieve menuItems collection from Firestore
     private fun fetchMenuItems() {
         db.collection("menuItems")
@@ -211,24 +213,12 @@ class menu : AppCompatActivity() {
 
     private fun isBeverage(item: MenuItem): Boolean {
         val cat = item.category.trim().lowercase()
-        if (cat.isNotEmpty()) {
-            return cat == "beverages" || cat == "beverage" || cat.contains("beverage") || cat.contains("drink")
-        }
-        val name = item.foodName.lowercase()
-        return name.contains("latte") || name.contains("tea") || name.contains("matcha") ||
-                name.contains("coffee") || name.contains("drink") || name.contains("beverage") ||
-                name.contains("brew") || name.contains("espresso") || name.contains("americano")
+        return cat.contains("beverage")
     }
 
     private fun isPastry(item: MenuItem): Boolean {
         val cat = item.category.trim().lowercase()
-        if (cat.isNotEmpty()) {
-            return cat == "pastries" || cat == "pastry" || cat.contains("pastry") || cat.contains("food")
-        }
-        val name = item.foodName.lowercase()
-        return name.contains("cake") || name.contains("cookie") || name.contains("bread") ||
-                name.contains("pastry") || name.contains("croissant") || name.contains("muffin") ||
-                name.contains("pie") || name.contains("donut") || name.contains("tart")
+        return cat.contains("pastry")
     }
 
     override fun onResume() {

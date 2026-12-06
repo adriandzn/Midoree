@@ -14,18 +14,19 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.google.firebase.auth.FirebaseAuth
-import com.google.firebase.firestore.FirebaseFirestore
 
 class order_details : AppCompatActivity() {
 
     private val auth = FirebaseAuth.getInstance()
-    private val db = FirebaseFirestore.getInstance()
 
+    // DECLARE VARIABLES
+    // Size
     private lateinit var tvSizeTxt: TextView
     private lateinit var rgSize: RadioGroup
     private lateinit var rbRegular: RadioButton
     private lateinit var rbLarge: RadioButton
 
+    // Sugar Level
     private lateinit var tvSugarLevelTxt: TextView
     private lateinit var rgSugarLevel: RadioGroup
     private lateinit var rb0: RadioButton
@@ -33,32 +34,39 @@ class order_details : AppCompatActivity() {
     private lateinit var rb50: RadioButton
     private lateinit var rb100: RadioButton
 
+    // Ice Level
     private lateinit var tvIceLevelTxt: TextView
     private lateinit var rgIceLevel: RadioGroup
     private lateinit var rbNoIce: RadioButton
     private lateinit var rbLessIce: RadioButton
     private lateinit var rbRegularIce: RadioButton
 
+    // Milk Option
     private lateinit var tvMilkOptTxt: TextView
     private lateinit var rgMilkOption: RadioGroup
     private lateinit var rbFreshMilk: RadioButton
     private lateinit var rbOatMilk: RadioButton
 
+    // Add Ons
     private lateinit var tvAddOnsTxt: TextView
     private lateinit var llExtraMatcha: LinearLayout
     private lateinit var llCreamFoam: LinearLayout
     private lateinit var cbExtraMatcha: CheckBox
     private lateinit var cbCreamFoam: CheckBox
 
+    // Quantity
     private lateinit var btnMinus: Button
     private lateinit var btnPlus: Button
     private lateinit var tvQuantityCount: TextView
 
+    // Add to Bag
     private lateinit var tvProductPriceOD: TextView
     private lateinit var btnAddBagMenu: Button
 
+    // Menu Item
     private var currentMenuItem: MenuItem? = null
     private var quantity: Int = 1
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -114,30 +122,36 @@ class order_details : AppCompatActivity() {
         val tvExtraMatchaPrice = findViewById<TextView>(R.id.tvExtraMatchaPrice)
         val tvCreamFoamPrice = findViewById<TextView>(R.id.tvCreamFoamPrice)
 
-        // Dynamic option prices text from OptionPrices
-        tvExtraMatchaPrice.text = "+₱${"%.2f".format(OptionPrices.ADDON_EXTRA_MATCHA_PRICE)}"
-        tvCreamFoamPrice.text = "+₱${"%.2f".format(OptionPrices.ADDON_CREAM_FOAM_PRICE)}"
-        rbLarge.text = "Large · 16 oz\n+₱${"%.2f".format(OptionPrices.SIZE_LARGE_EXTRA)}"
-
         tvProductPriceOD = findViewById(R.id.tvProductPriceOD)
         btnAddBagMenu = findViewById(R.id.btnAddBagMenu)
 
-        // Quantity Listeners
-        tvQuantityCount.text = quantity.toString()
 
-        btnMinus.setOnClickListener {
-            if (quantity > 1) {
-                quantity--
+        // Automatically update price display depending on OptionPrices
+            // ADD-ON Extra Matcha
+            tvExtraMatchaPrice.text = "+₱${"%.2f".format(OptionPrices.ADDON_EXTRA_MATCHA_PRICE)}"
+            // ADD-ON Cream Foam
+            tvCreamFoamPrice.text = "+₱${"%.2f".format(OptionPrices.ADDON_CREAM_FOAM_PRICE)}"
+            // SIZE Large
+            rbLarge.text = "Large · 16 oz\n+₱${"%.2f".format(OptionPrices.SIZE_LARGE_EXTRA)}"
+
+
+        // Change Quantity
+        tvQuantityCount.text = quantity.toString()
+            // MINUS
+            btnMinus.setOnClickListener {
+                if (quantity > 1) {
+                    quantity--
+                    tvQuantityCount.text = quantity.toString()
+                    updateCalculatedPrice()
+                }
+            }
+            // ADD
+            btnPlus.setOnClickListener {
+                quantity++
                 tvQuantityCount.text = quantity.toString()
                 updateCalculatedPrice()
             }
-        }
 
-        btnPlus.setOnClickListener {
-            quantity++
-            tvQuantityCount.text = quantity.toString()
-            updateCalculatedPrice()
-        }
 
         // Default selections
         rbRegular.isChecked = true
@@ -145,12 +159,12 @@ class order_details : AppCompatActivity() {
         rbRegularIce.isChecked = true
         rbFreshMilk.isChecked = true
 
+        // Update Backgrounds and Calculated Price Depending on Selected Option
         updateRadioGroupBackgrounds(rgSize)
         updateRadioGroupBackgrounds(rgSugarLevel)
         updateRadioGroupBackgrounds(rgIceLevel)
         updateRadioGroupBackgrounds(rgMilkOption)
 
-        // RadioGroup selection listeners
         rgSize.setOnCheckedChangeListener { group, _ ->
             updateRadioGroupBackgrounds(group)
             updateCalculatedPrice()
@@ -172,7 +186,8 @@ class order_details : AppCompatActivity() {
             updateCalculatedPrice()
         }
 
-        // Get passed MenuItem details
+
+        // Retrieve MenuItem chosen by the user on menu page
         val menuItem = intent.getSerializableExtra("menu_item") as? MenuItem
         currentMenuItem = menuItem
 
@@ -180,9 +195,11 @@ class order_details : AppCompatActivity() {
             val tvProductNameOD = findViewById<TextView>(R.id.tvProductNameOD)
             val ivProductPhotoOD = findViewById<ImageView>(R.id.ivProductPhotoOD)
 
+            // Display Food Name and Price
             tvProductNameOD.text = menuItem.foodName
             tvProductPriceOD.text = "from ${formatPrice(menuItem.basePrice)}"
 
+            // Display Image
             val imageResId = resources.getIdentifier(menuItem.image, "drawable", packageName)
             if (imageResId != 0) {
                 ivProductPhotoOD.setImageResource(imageResId)
@@ -190,7 +207,7 @@ class order_details : AppCompatActivity() {
                 ivProductPhotoOD.setImageResource(R.drawable.matcha_latte)
             }
 
-            // Check if item is Pastry
+            // Beverage VS Pastries OPTIONS
             val itemIsPastry = isPastry(menuItem)
             if (itemIsPastry) {
                 // Hide drink option sections for Pastries
@@ -222,30 +239,40 @@ class order_details : AppCompatActivity() {
 
             updateCalculatedPrice()
 
-            // Add to Bag Button Click Listener
+            // Add to Bag
             btnAddBagMenu.setOnClickListener {
+                // Set Unit Price Depending on Chosen Options
                 val unitPrice = if (itemIsPastry) menuItem.basePrice else calculateUnitPrice(menuItem.basePrice)
 
+                // Set Selected Size
                 val selectedSize = if (itemIsPastry) "" else (if (rbLarge.isChecked) "Large" else "Regular")
+
+                // Set Selected Sugar Level
                 val selectedSugar = if (itemIsPastry) "" else when {
                     rb0.isChecked -> "0%"
                     rb25.isChecked -> "25%"
                     rb50.isChecked -> "50%"
                     else -> "100%"
                 }
+
+                // Set Selected Ice Level
                 val selectedIce = if (itemIsPastry) "" else when {
                     rbNoIce.isChecked -> "No Ice"
                     rbLessIce.isChecked -> "Less Ice"
                     else -> "Regular"
                 }
+
+                // Set Selected Milk
                 val selectedMilk = if (itemIsPastry) "" else (if (rbOatMilk.isChecked) "Oat Milk" else "Fresh Milk")
 
+                // Set Selected Add Ons
                 val addOnsList = mutableListOf<String>()
                 if (!itemIsPastry) {
                     if (cbExtraMatcha.isChecked) addOnsList.add("Extra Matcha")
                     if (cbCreamFoam.isChecked) addOnsList.add("Cream Foam")
                 }
 
+                // Create CartItem object to represent one item in the cart
                 val cartItem = CartItem(
                     foodName = menuItem.foodName,
                     basePrice = menuItem.basePrice,
@@ -258,7 +285,7 @@ class order_details : AppCompatActivity() {
                     addOns = addOnsList,
                     image = menuItem.image
                 )
-
+                // Store the CartItem to the CartManager (which stores all CartItems)
                 CartManager.addItem(cartItem)
 
                 Toast.makeText(this, "Added ${menuItem.foodName} to bag!", Toast.LENGTH_SHORT).show()
@@ -267,17 +294,15 @@ class order_details : AppCompatActivity() {
         }
     }
 
+
+    // Checks if category is pastry
     private fun isPastry(item: MenuItem): Boolean {
         val cat = item.category.trim().lowercase()
-        if (cat.isNotEmpty()) {
-            return cat == "pastries" || cat == "pastry" || cat.contains("pastry") || cat.contains("food")
-        }
-        val name = item.foodName.lowercase()
-        return name.contains("cake") || name.contains("cookie") || name.contains("bread") ||
-                name.contains("pastry") || name.contains("croissant") || name.contains("muffin") ||
-                name.contains("pie") || name.contains("donut") || name.contains("tart")
+        return cat.contains("pastry")
     }
 
+
+    // Compute unit price depending on selected options
     private fun calculateUnitPrice(basePrice: Double): Double {
         var unitPrice = basePrice
         if (rbLarge.isChecked) {
@@ -289,21 +314,23 @@ class order_details : AppCompatActivity() {
         if (cbCreamFoam.isChecked) {
             unitPrice += OptionPrices.ADDON_CREAM_FOAM_PRICE
         }
-        if (rbOatMilk.isChecked) {
-            unitPrice += OptionPrices.MILK_OAT_EXTRA
-        }
         return unitPrice
     }
 
+
+    // Displays calculated price on the add to bag button
     private fun updateCalculatedPrice() {
         val menuItem = currentMenuItem ?: return
         val itemIsPastry = isPastry(menuItem)
+
         val unitPrice = if (itemIsPastry) menuItem.basePrice else calculateUnitPrice(menuItem.basePrice)
         val totalPrice = unitPrice * quantity
         val priceStr = formatPrice(totalPrice)
         btnAddBagMenu.text = "Add to Bag · $priceStr"
     }
 
+
+    // Formats Price
     private fun formatPrice(price: Double): String {
         return if (price % 1.0 == 0.0) {
             "₱ ${price.toInt()}.00"
@@ -312,6 +339,8 @@ class order_details : AppCompatActivity() {
         }
     }
 
+
+    // Updates the background of chosen options
     private fun updateRadioGroupBackgrounds(radioGroup: RadioGroup) {
         for (i in 0 until radioGroup.childCount) {
             val child = radioGroup.getChildAt(i)

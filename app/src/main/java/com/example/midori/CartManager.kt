@@ -2,23 +2,16 @@ package com.example.midori
 
 import java.io.Serializable
 
-// ============================================================================
-// Easily editable option prices configuration
-// ============================================================================
-object OptionPrices {
-    var SIZE_REGULAR_EXTRA: Double = 0.0
-    var SIZE_LARGE_EXTRA: Double = 30.0
 
+// Price configuration
+object OptionPrices {
+    var SIZE_LARGE_EXTRA: Double = 30.0
     var ADDON_EXTRA_MATCHA_PRICE: Double = 40.0
     var ADDON_CREAM_FOAM_PRICE: Double = 40.0
-
-    var MILK_FRESH_EXTRA: Double = 0.0
-    var MILK_OAT_EXTRA: Double = 0.0
 }
 
-// ============================================================================
+
 // Cart Item Model
-// ============================================================================
 data class CartItem(
     val foodName: String,
     val basePrice: Double,
@@ -47,9 +40,8 @@ data class CartItem(
     }
 }
 
-// ============================================================================
+
 // Singleton Cart Manager
-// ============================================================================
 object CartManager {
     private val cartList = mutableListOf<CartItem>()
 
