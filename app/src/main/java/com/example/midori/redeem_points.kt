@@ -9,7 +9,7 @@ import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 
-// Configurable points cost for redeemable items (Pastries only)
+// Configurable points cost for redeemable items
 object RedeemPointsConfig {
     var BUTTER_CROISSANT = 129
     var WHITE_CHOCOLATE_MATCHA_COOKIE = 99

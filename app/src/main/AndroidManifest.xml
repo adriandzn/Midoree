@@ -59,6 +59,10 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
+            android:name=".view_order_details"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
             android:name=".redeem_item"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />

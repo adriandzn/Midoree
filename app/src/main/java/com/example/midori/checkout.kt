@@ -136,6 +136,7 @@ class checkout : AppCompatActivity() {
             val orderData = hashMapOf(
                 "userId" to userId,
                 "orderDate" to orderDate,
+                "timestamp" to System.currentTimeMillis(),
                 "items" to itemsList,
                 "totalAmount" to totalAmount,
                 "paymentMethod" to selectedPaymentMethod,

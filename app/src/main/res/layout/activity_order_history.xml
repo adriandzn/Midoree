@@ -52,51 +52,11 @@
         android:layout_weight="1">
 
         <LinearLayout
+            android:id="@+id/llOrderHistoryContainer"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:paddingBottom="20dp">
-
-            <!-- Order Card -->
-            <LinearLayout
-                android:orientation="vertical"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginHorizontal="20dp"
-                android:layout_marginTop="10dp"
-                android:padding="16dp"
-                android:background="@drawable/menu_bg">
-
-                <TextView
-                    android:id="@+id/tvOrderNumberOH"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="#MH1041"
-                    android:layout_marginBottom="4dp"
-                    android:textSize="16sp"
-                    android:textStyle="bold"
-                    android:textColor="#496B45" />
-
-                <TextView
-                    android:id="@+id/tvOrderDateOH"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="6dp"
-                    android:textColor="#555555"
-                    android:textSize="14sp"
-                    android:text="October 12, 2026" />
-
-                <TextView
-                    android:id="@+id/tvOrderItemOH"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:textColor="#2C412A"
-                    android:textSize="15sp"
-                    android:text="1 × Matcha cookie" />
-
-            </LinearLayout>
-
-        </LinearLayout>
+            android:paddingBottom="20dp" />
 
     </ScrollView>
 

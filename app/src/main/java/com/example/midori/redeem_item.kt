@@ -103,6 +103,7 @@ class redeem_item : AppCompatActivity() {
                 val orderData = hashMapOf(
                     "userId" to currentUser.uid,
                     "orderDate" to orderDate,
+                    "timestamp" to System.currentTimeMillis(),
                     "items" to itemsList,
                     "totalAmount" to 0.0,
                     "paymentMethod" to "",
