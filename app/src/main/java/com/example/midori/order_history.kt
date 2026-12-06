@@ -11,6 +11,8 @@ import androidx.appcompat.app.AppCompatActivity
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
+import java.text.SimpleDateFormat
+import java.util.Locale
 
 class order_history : AppCompatActivity() {
 
@@ -87,9 +89,15 @@ class order_history : AppCompatActivity() {
                 }
 
 
-                // Sort documents descending by orderDate (latest orders first)
-                val sortedDocs = result.documents.sortedByDescending {
-                    it.getLong("timestamp") ?: 0L
+                // Sort orders so the latest orders come first
+                val dateFormat = SimpleDateFormat("MMMM d, yyyy, h:mm a", Locale.getDefault())
+
+                val sortedDocs = result.documents.sortedByDescending { doc ->
+                    val dateStr = doc.getString("orderDate") ?: ""
+                    // Converts the text string into a Date object
+                    val date = try { dateFormat.parse(dateStr) } catch (_: Exception) { null }
+                    // Gets the date in milliseconds
+                    date?.time ?: 0L
                 }
 
 
