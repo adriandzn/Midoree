@@ -11,14 +11,17 @@ import androidx.appcompat.app.AppCompatActivity
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 class redeem_item : AppCompatActivity() {
 
     private val auth = FirebaseAuth.getInstance()
     private val db = FirebaseFirestore.getInstance()
 
-    private var userPoints = 146
-    private var pointsCost = 100
+    private var userPoints = 0
+    private var pointsCost = 0
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -41,8 +44,8 @@ class redeem_item : AppCompatActivity() {
         // Get passed intent data
         val itemName = intent.getStringExtra("item_name") ?: "Matcha Latte"
         val itemImage = intent.getStringExtra("item_image") ?: "matcha_latte"
-        pointsCost = intent.getIntExtra("points_cost", 100)
-        userPoints = intent.getIntExtra("user_points", 146)
+        pointsCost = intent.getIntExtra("points_cost", 0)
+        userPoints = intent.getIntExtra("user_points", 0)
 
         val ivHomePhoto = findViewById<ImageView>(R.id.ivHomePhoto)
         val tvItemNameRI = findViewById<TextView>(R.id.tvItemNameRI)
@@ -76,15 +79,63 @@ class redeem_item : AppCompatActivity() {
 
         btnRedeemPoints.setOnClickListener {
             if (userPoints >= pointsCost) {
-                val newPoints = userPoints - pointsCost
-                db.collection("users").document(currentUser.uid)
-                    .update("pointsBalance", newPoints)
-                    .addOnSuccessListener {
-                        Toast.makeText(this, "Successfully redeemed $itemName!", Toast.LENGTH_SHORT).show()
-                        userPoints = newPoints
-                        updatePointsSummary(tvAvailablePointsRI, tvRemainingBalanceRI)
+                btnRedeemPoints.isEnabled = false
+
+                val orderDate = SimpleDateFormat("MMMM d, yyyy, h:mm a", Locale.getDefault()).format(Date())
+
+                // Prepare item details for the redeemed item
+                val itemsList = listOf(
+                    hashMapOf(
+                        "foodName" to itemName,
+                        "quantity" to 1,
+                        "unitPrice" to 0.0,
+                        "totalPrice" to 0.0,
+                        "options" to "",
+                        "size" to "",
+                        "sugarLevel" to "",
+                        "iceLevel" to "",
+                        "milkOption" to "",
+                        "addOns" to emptyList<String>()
+                    )
+                )
+
+                // Order data for redemption
+                val orderData = hashMapOf(
+                    "userId" to currentUser.uid,
+                    "orderDate" to orderDate,
+                    "items" to itemsList,
+                    "totalAmount" to 0.0,
+                    "paymentMethod" to "",
+                    "pointsEarned" to 0,
+                    "orderType" to "redeem",
+                    "pointsUsed" to pointsCost
+                )
+
+                // Save redemption order to Firestore "orders" collection
+                db.collection("orders")
+                    .add(orderData)
+                    .addOnSuccessListener { documentReference ->
+                        val orderId = documentReference.id
+                        val newPoints = userPoints - pointsCost
+                        db.collection("users").document(currentUser.uid)
+                            .update("pointsBalance", newPoints)
+                            .addOnSuccessListener {
+                                Toast.makeText(this, "Successfully redeemed $itemName!", Toast.LENGTH_SHORT).show()
+                                val intent = Intent(this, redeem_confirmation::class.java).apply {
+                                    putExtra("ORDER_ID", orderId)
+                                    putExtra("ITEM_NAME", itemName)
+                                    putExtra("POINTS_USED", pointsCost)
+                                }
+                                startActivity(intent)
+                                finish()
+                            }
+                            .addOnFailureListener { e ->
+                                btnRedeemPoints.isEnabled = true
+                                Toast.makeText(this, "Failed to update points: ${e.message}", Toast.LENGTH_SHORT).show()
+                            }
                     }
                     .addOnFailureListener { e ->
+                        btnRedeemPoints.isEnabled = true
                         Toast.makeText(this, "Failed to redeem: ${e.message}", Toast.LENGTH_SHORT).show()
                     }
             } else {

@@ -41,7 +41,7 @@ class confirmation : AppCompatActivity() {
 
         // Set order number display
         if (orderId.isNotEmpty()) {
-            tvOrderNumber.text = "#MH${orderId.takeLast(6).uppercase()}"
+            tvOrderNumber.text = "#${orderId.takeLast(6).uppercase()}"
         }
 
         // Set payment method & price

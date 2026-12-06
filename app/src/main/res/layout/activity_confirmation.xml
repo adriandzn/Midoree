@@ -75,6 +75,7 @@
                 android:text="Your order is in. Prepare for the best matcha you’ll ever taste."
                 android:layout_marginTop="10dp"
                 android:layout_marginHorizontal="20dp"
+                android:layout_gravity="center"
                 android:gravity="center"
                 android:textColor="#FFFFFF"
                 android:textSize="15sp"/>

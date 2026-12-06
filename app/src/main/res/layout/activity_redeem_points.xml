@@ -71,7 +71,7 @@
                     android:id="@+id/tvAvailablePoints"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="146 Points"
+                    android:text="0 Points"
                     android:layout_marginTop="4dp"
                     android:textColor="#2C412A"
                     android:textSize="28sp"
@@ -79,7 +79,7 @@
 
             </LinearLayout>
 
-            <!-- Rewards Grid -->
+            <!-- Rewards Grid (Pastries Only) -->
             <GridLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -88,90 +88,14 @@
                 android:layout_marginTop="10dp"
                 android:useDefaultMargins="true">
 
-                <!-- Matcha Latte -->
-                <LinearLayout
-                    android:id="@+id/cardMatchaLatte"
-                    android:layout_width="0dp"
-                    android:layout_height="180dp"
-                    android:layout_columnWeight="1"
-                    android:layout_margin="8dp"
-                    android:orientation="vertical"
-                    android:gravity="center"
-                    android:background="@drawable/menu_bg"
-                    android:clickable="true"
-                    android:focusable="true">
-
-                    <ImageView
-                        android:layout_width="70dp"
-                        android:layout_height="70dp"
-                        android:src="@drawable/matcha_latte" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Matcha latte"
-                        android:textStyle="bold"
-                        android:textColor="#304532"
-                        android:textSize="14sp"
-                        android:layout_marginTop="10dp"/>
-
-                    <TextView
-                        android:id="@+id/tvMatchaPoints"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="100 points"
-                        android:textColor="#555555"
-                        android:textSize="12sp"
-                        android:layout_marginTop="5dp"/>
-
-                </LinearLayout>
-
-                <!-- Strawberry Matcha -->
-                <LinearLayout
-                    android:id="@+id/cardStrawberryMatcha"
-                    android:layout_width="0dp"
-                    android:layout_height="180dp"
-                    android:layout_columnWeight="1"
-                    android:layout_margin="8dp"
-                    android:orientation="vertical"
-                    android:gravity="center"
-                    android:background="@drawable/menu_bg"
-                    android:clickable="true"
-                    android:focusable="true">
-
-                    <ImageView
-                        android:layout_width="70dp"
-                        android:layout_height="70dp"
-                        android:src="@drawable/strawberry_matcha" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Strawberry matcha"
-                        android:textStyle="bold"
-                        android:textColor="#304532"
-                        android:textSize="14sp"
-                        android:layout_marginTop="10dp"/>
-
-                    <TextView
-                        android:id="@+id/tvStrawbMatchaPoints"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="120 points"
-                        android:textColor="#555555"
-                        android:textSize="12sp"
-                        android:layout_marginTop="5dp"/>
-
-                </LinearLayout>
-
                 <!-- Butter Croissant -->
                 <LinearLayout
                     android:id="@+id/cardButterCroissant"
                     android:layout_width="0dp"
                     android:layout_height="180dp"
                     android:layout_columnWeight="1"
-                    android:orientation="vertical"
                     android:layout_margin="8dp"
+                    android:orientation="vertical"
                     android:gravity="center"
                     android:background="@drawable/menu_bg"
                     android:clickable="true"
@@ -185,17 +109,19 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Butter croissant"
+                        android:text="Butter Croissant"
+                        android:paddingHorizontal="10dp"
                         android:textStyle="bold"
                         android:textColor="#304532"
                         android:textSize="14sp"
-                        android:layout_marginTop="10dp"/>
+                        android:layout_marginTop="10dp"
+                        android:textAlignment="center" />
 
                     <TextView
                         android:id="@+id/tvButterCroissantPoints"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="80 points"
+                        android:text="0 points"
                         android:textColor="#555555"
                         android:textSize="12sp"
                         android:layout_marginTop="5dp"/>
@@ -208,8 +134,8 @@
                     android:layout_width="0dp"
                     android:layout_height="180dp"
                     android:layout_columnWeight="1"
-                    android:orientation="vertical"
                     android:layout_margin="8dp"
+                    android:orientation="vertical"
                     android:gravity="center"
                     android:background="@drawable/menu_bg"
                     android:clickable="true"
@@ -223,17 +149,179 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Matcha cookie"
+                        android:paddingHorizontal="10dp"
+                        android:text="White Chocolate Matcha Cookie"
                         android:textStyle="bold"
                         android:textColor="#304532"
                         android:textSize="14sp"
-                        android:layout_marginTop="10dp"/>
+                        android:layout_marginTop="10dp"
+                        android:textAlignment="center" />
 
                     <TextView
                         android:id="@+id/tvWhiteChocoMatchaCookiePoints"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="60 points"
+                        android:text="0 points"
+                        android:textColor="#555555"
+                        android:textSize="12sp"
+                        android:layout_marginTop="5dp"/>
+
+                </LinearLayout>
+
+                <!-- Chocolate Chunk Cookie -->
+                <LinearLayout
+                    android:id="@+id/cardChocolateChunkCookie"
+                    android:layout_width="0dp"
+                    android:layout_height="180dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="8dp"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:background="@drawable/menu_bg"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <ImageView
+                        android:layout_width="70dp"
+                        android:layout_height="70dp"
+                        android:src="@drawable/chocolate_chunk_cookie" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Chocolate Chunk Cookie"
+                        android:paddingHorizontal="10dp"
+                        android:textStyle="bold"
+                        android:textColor="#304532"
+                        android:textSize="14sp"
+                        android:layout_marginTop="10dp"
+                        android:textAlignment="center" />
+
+                    <TextView
+                        android:id="@+id/tvChocolateChunkCookiePoints"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0 points"
+                        android:textColor="#555555"
+                        android:textSize="12sp"
+                        android:layout_marginTop="5dp"/>
+
+                </LinearLayout>
+
+                <!-- Dubai Mochi -->
+                <LinearLayout
+                    android:id="@+id/cardDubaiMochi"
+                    android:layout_width="0dp"
+                    android:layout_height="180dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="8dp"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:background="@drawable/menu_bg"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <ImageView
+                        android:layout_width="70dp"
+                        android:layout_height="70dp"
+                        android:src="@drawable/dubai_mochi" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Dubai Mochi"
+                        android:textStyle="bold"
+                        android:textColor="#304532"
+                        android:textSize="14sp"
+                        android:layout_marginTop="10dp"
+                        android:paddingHorizontal="10dp"
+                        android:textAlignment="center" />
+
+                    <TextView
+                        android:id="@+id/tvDubaiMochiPoints"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0 points"
+                        android:textColor="#555555"
+                        android:textSize="12sp"
+                        android:layout_marginTop="5dp"/>
+
+                </LinearLayout>
+
+                <!-- Matcha Basque Cheesecake -->
+                <LinearLayout
+                    android:id="@+id/cardMatchaBasqueCheesecake"
+                    android:layout_width="0dp"
+                    android:layout_height="180dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="8dp"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:background="@drawable/menu_bg"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <ImageView
+                        android:layout_width="70dp"
+                        android:layout_height="70dp"
+                        android:src="@drawable/matcha_basque_cheesecake" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Matcha Basque Cheesecake"
+                        android:textStyle="bold"
+                        android:textColor="#304532"
+                        android:textSize="14sp"
+                        android:layout_marginTop="10dp"
+                        android:paddingHorizontal="10dp"
+                        android:textAlignment="center" />
+
+                    <TextView
+                        android:id="@+id/tvMatchaBasqueCheesecakePoints"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0 points"
+                        android:textColor="#555555"
+                        android:textSize="12sp"
+                        android:layout_marginTop="5dp"/>
+
+                </LinearLayout>
+
+                <!-- Pistachio Matcha Tiramisu -->
+                <LinearLayout
+                    android:id="@+id/cardPistachioMatchaTiramisu"
+                    android:layout_width="0dp"
+                    android:layout_height="180dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="8dp"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:background="@drawable/menu_bg"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <ImageView
+                        android:layout_width="70dp"
+                        android:layout_height="70dp"
+                        android:src="@drawable/pistachio_matcha_tiramisu" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Pistachio Matcha Tiramisu"
+                        android:textStyle="bold"
+                        android:textColor="#304532"
+                        android:textSize="14sp"
+                        android:layout_marginTop="10dp"
+                        android:paddingHorizontal="10dp"
+                        android:textAlignment="center" />
+
+                    <TextView
+                        android:id="@+id/tvPistachioMatchaTiramisuPoints"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0 points"
                         android:textColor="#555555"
                         android:textSize="12sp"
                         android:layout_marginTop="5dp"/>
