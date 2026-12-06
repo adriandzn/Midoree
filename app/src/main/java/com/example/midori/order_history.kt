@@ -126,7 +126,7 @@ class order_history : AppCompatActivity() {
                     if (rawItems.isNotEmpty()) {
                         val firstItem = rawItems.first()
                         val firstName = firstItem["foodName"] as? String ?: "Item"
-                        val firstQty = (firstItem["quantity"] as? Long)?.toInt() ?: 1
+                        val firstQty = (firstItem["quantity"] as? Number)?.toInt() ?: 1
 
                         val itemSummary = if (rawItems.size == 1) {
                             "$firstQty × $firstName"
