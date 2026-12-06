@@ -36,6 +36,7 @@ class OrderHistoryAdapter(
 
         // Build items summary text
         if (item.items.isNotEmpty()) {
+            // Displays the first item of the order
             val firstItem = item.items.first()
             val firstName = firstItem["foodName"] as? String ?: "Item"
             val firstQty = (firstItem["quantity"] as? Number)?.toInt() ?: 1
