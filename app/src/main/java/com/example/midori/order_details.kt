@@ -126,13 +126,13 @@ class order_details : AppCompatActivity() {
         btnAddBagMenu = findViewById(R.id.btnAddBagMenu)
 
 
-        // Automatically update price display depending on OptionPrices
+        // Automatically update price display depending on OptionPricesConfig
             // ADD-ON Extra Matcha
-            tvExtraMatchaPrice.text = "+₱${"%.2f".format(OptionPrices.ADDON_EXTRA_MATCHA_PRICE)}"
+            tvExtraMatchaPrice.text = "+₱${"%.2f".format(OptionPricesConfig.ADDON_EXTRA_MATCHA_PRICE)}"
             // ADD-ON Cream Foam
-            tvCreamFoamPrice.text = "+₱${"%.2f".format(OptionPrices.ADDON_CREAM_FOAM_PRICE)}"
+            tvCreamFoamPrice.text = "+₱${"%.2f".format(OptionPricesConfig.ADDON_CREAM_FOAM_PRICE)}"
             // SIZE Large
-            rbLarge.text = "Large · 16 oz\n+₱${"%.2f".format(OptionPrices.SIZE_LARGE_EXTRA)}"
+            rbLarge.text = "Large · 16 oz\n+₱${"%.2f".format(OptionPricesConfig.SIZE_LARGE_EXTRA)}"
 
 
         // Change Quantity
@@ -306,13 +306,13 @@ class order_details : AppCompatActivity() {
     private fun calculateUnitPrice(basePrice: Double): Double {
         var unitPrice = basePrice
         if (rbLarge.isChecked) {
-            unitPrice += OptionPrices.SIZE_LARGE_EXTRA
+            unitPrice += OptionPricesConfig.SIZE_LARGE_EXTRA
         }
         if (cbExtraMatcha.isChecked) {
-            unitPrice += OptionPrices.ADDON_EXTRA_MATCHA_PRICE
+            unitPrice += OptionPricesConfig.ADDON_EXTRA_MATCHA_PRICE
         }
         if (cbCreamFoam.isChecked) {
-            unitPrice += OptionPrices.ADDON_CREAM_FOAM_PRICE
+            unitPrice += OptionPricesConfig.ADDON_CREAM_FOAM_PRICE
         }
         return unitPrice
     }
