@@ -86,11 +86,18 @@ class menu : AppCompatActivity() {
         }
 
         // Live Search Bar Listener
+        // Detects changes whenever the user types or deletes text in the search bar
         etMenuSearchBar.addTextChangedListener(object : TextWatcher {
+
+            // Called before the text is changed
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+
+            // Called whenever the text changes, triggering the menu filtering function
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
-                filterAndDisplayMenu()
+                filterAndDisplayMenu() // Filters the menu items in real-time based on the search input
             }
+
+            // Called after the text has been completely changed
             override fun afterTextChanged(s: Editable?) {}
         })
 
