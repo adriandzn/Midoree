@@ -122,7 +122,7 @@ class Register : AppCompatActivity() {
                                     "firstName" to firstName,
                                     "lastName" to lastName,
                                     "birthday" to birthday,
-                                    "telephoneNumber" to telephone,
+                                    "phoneNumber" to telephone,
                                     "pointsBalance" to 0
                                 )
 

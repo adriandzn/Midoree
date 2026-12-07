@@ -127,7 +127,7 @@ class UserInformation : AppCompatActivity() {
                     tvFirstName.text = firstName
                     tvLastName.text = lastName
                     tvBirthday.text = document.getString("birthday") ?: ""
-                    tvTelephone.text = document.getString("telephoneNumber") ?: ""
+                    tvTelephone.text = document.getString("phoneNumber") ?: ""
                     tvUserTitle.text = "Hi, $firstName $lastName"
                 } else {
                     Toast.makeText(this, "User information not found", Toast.LENGTH_SHORT).show()
@@ -200,7 +200,7 @@ class UserInformation : AppCompatActivity() {
                 "firstName" to firstName,
                 "lastName" to lastName,
                 "birthday" to birthday,
-                "telephoneNumber" to telephone
+                "phoneNumber" to telephone
             )
 
             val userId = auth.currentUser?.uid ?: return@setOnClickListener
