@@ -116,7 +116,7 @@ class checkout : AppCompatActivity() {
             val orderDate = SimpleDateFormat("MMMM d, yyyy, h:mm a", Locale.getDefault()).format(Date())
 
 
-            // Prepare itemsList, which will be stored in Firestore
+            // Prepare itemsList, which contains details of an item
             val itemsList = items.map { item ->
                 hashMapOf(
                     "foodName" to item.foodName,
@@ -132,7 +132,7 @@ class checkout : AppCompatActivity() {
                 )
             }
 
-            // Save the order in Firestore "orders" collection
+            // Prepare orderData, which contains itemsList and other details
             val orderData = hashMapOf(
                 "userId" to userId,
                 "orderDate" to orderDate,
@@ -144,14 +144,15 @@ class checkout : AppCompatActivity() {
                 "pointsUsed" to ""
             )
 
+            // Save orderData in Firestore "orders" collection
             db.collection("orders")
                 .add(orderData)
                 .addOnSuccessListener { documentReference ->
                     val orderId = documentReference.id
 
-                    // Update user points balance in Firestore
                     db.collection("users")
                         .document(userId)
+                        // Update user points balance in Firestore
                         .update("pointsBalance", FieldValue.increment(pointsEarned.toLong()))
                         .addOnCompleteListener {
                             // Clear cart and navigate to confirmation screen

@@ -47,18 +47,22 @@ data class CartItem(
 object CartManager {
     private val cartList = mutableListOf<CartItem>()
 
+    // Add items to the cart
     fun addItem(item: CartItem) {
         cartList.add(item)
     }
 
+    // Retrieve items from the cart
     fun getItems(): List<CartItem> = cartList.toList()
 
+    // Ability to remove an item from cart
     fun removeItemAt(index: Int) {
         if (index in cartList.indices) {
             cartList.removeAt(index)
         }
     }
 
+    // Compute for overall total price (sum of all items)
     fun getTotalAmount(): Double = cartList.sumOf { it.totalPrice }
 
     fun getItemCount(): Int = cartList.sumOf { it.quantity }
