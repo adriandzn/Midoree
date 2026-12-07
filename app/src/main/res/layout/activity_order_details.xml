@@ -359,7 +359,7 @@
                 android:textSize="18sp" />
 
             <LinearLayout
-                android:id="@+id/llExtraMatcha"
+                android:id="@+id/llExtraPowder"
                 android:orientation="horizontal"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -368,16 +368,16 @@
                 android:gravity="center_vertical">
 
                 <CheckBox
-                    android:id="@+id/cbExtraMatcha"
+                    android:id="@+id/cbExtraPowder"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Extra Matcha"
+                    android:text="Extra Powder"
                     android:textColor="#FFFFFF"
                     android:textSize="16sp" />
 
                 <TextView
-                    android:id="@+id/tvExtraMatchaPrice"
+                    android:id="@+id/tvExtraPowderPrice"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="+₱40.00"

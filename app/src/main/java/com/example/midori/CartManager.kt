@@ -6,7 +6,7 @@ import java.io.Serializable
 // Price configuration
 object OptionPricesConfig {
     var SIZE_LARGE_EXTRA: Double = 30.0
-    var ADDON_EXTRA_MATCHA_PRICE: Double = 40.0
+    var ADDON_EXTRA_POWDER_PRICE: Double = 40.0
     var ADDON_CREAM_FOAM_PRICE: Double = 40.0
 }
 

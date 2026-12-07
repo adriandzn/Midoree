@@ -49,9 +49,9 @@ class order_details : AppCompatActivity() {
 
     // Add Ons
     private lateinit var tvAddOnsTxt: TextView
-    private lateinit var llExtraMatcha: LinearLayout
+    private lateinit var llExtraPowder: LinearLayout
     private lateinit var llCreamFoam: LinearLayout
-    private lateinit var cbExtraMatcha: CheckBox
+    private lateinit var cbExtraPowder: CheckBox
     private lateinit var cbCreamFoam: CheckBox
 
     // Quantity
@@ -110,16 +110,16 @@ class order_details : AppCompatActivity() {
         rbOatMilk = findViewById(R.id.rbOatMilk)
 
         tvAddOnsTxt = findViewById(R.id.tvAddOnsTxt)
-        llExtraMatcha = findViewById(R.id.llExtraMatcha)
+        llExtraPowder = findViewById(R.id.llExtraPowder)
         llCreamFoam = findViewById(R.id.llCreamFoam)
-        cbExtraMatcha = findViewById(R.id.cbExtraMatcha)
+        cbExtraPowder = findViewById(R.id.cbExtraPowder)
         cbCreamFoam = findViewById(R.id.cbCreamFoam)
 
         btnMinus = findViewById(R.id.btnMinus)
         btnPlus = findViewById(R.id.btnPlus)
         tvQuantityCount = findViewById(R.id.tvQuantityCount)
 
-        val tvExtraMatchaPrice = findViewById<TextView>(R.id.tvExtraMatchaPrice)
+        val tvExtraPowderPrice = findViewById<TextView>(R.id.tvExtraPowderPrice)
         val tvCreamFoamPrice = findViewById<TextView>(R.id.tvCreamFoamPrice)
 
         tvProductPriceOD = findViewById(R.id.tvProductPriceOD)
@@ -127,12 +127,12 @@ class order_details : AppCompatActivity() {
 
 
         // Automatically update price display depending on OptionPricesConfig
-            // ADD-ON Extra Matcha
-            tvExtraMatchaPrice.text = "+₱${"%.2f".format(OptionPricesConfig.ADDON_EXTRA_MATCHA_PRICE)}"
-            // ADD-ON Cream Foam
-            tvCreamFoamPrice.text = "+₱${"%.2f".format(OptionPricesConfig.ADDON_CREAM_FOAM_PRICE)}"
-            // SIZE Large
-            rbLarge.text = "Large · 16 oz\n+₱${"%.2f".format(OptionPricesConfig.SIZE_LARGE_EXTRA)}"
+        // ADD-ON Extra Powder
+        tvExtraPowderPrice.text = "+₱${"%.2f".format(OptionPricesConfig.ADDON_EXTRA_POWDER_PRICE)}"
+        // ADD-ON Cream Foam
+        tvCreamFoamPrice.text = "+₱${"%.2f".format(OptionPricesConfig.ADDON_CREAM_FOAM_PRICE)}"
+        // SIZE Large
+        rbLarge.text = "Large · 16 oz\n+₱${"%.2f".format(OptionPricesConfig.SIZE_LARGE_EXTRA)}"
 
 
         // Change Quantity
@@ -179,7 +179,7 @@ class order_details : AppCompatActivity() {
             updateRadioGroupBackgrounds(group)
         }
 
-        cbExtraMatcha.setOnCheckedChangeListener { _, _ ->
+        cbExtraPowder.setOnCheckedChangeListener { _, _ ->
             updateCalculatedPrice()
         }
         cbCreamFoam.setOnCheckedChangeListener { _, _ ->
@@ -220,7 +220,7 @@ class order_details : AppCompatActivity() {
                 tvMilkOptTxt.visibility = View.GONE
                 rgMilkOption.visibility = View.GONE
                 tvAddOnsTxt.visibility = View.GONE
-                llExtraMatcha.visibility = View.GONE
+                llExtraPowder.visibility = View.GONE
                 llCreamFoam.visibility = View.GONE
             } else {
                 // Show drink options for Beverages
@@ -233,7 +233,7 @@ class order_details : AppCompatActivity() {
                 tvMilkOptTxt.visibility = View.VISIBLE
                 rgMilkOption.visibility = View.VISIBLE
                 tvAddOnsTxt.visibility = View.VISIBLE
-                llExtraMatcha.visibility = View.VISIBLE
+                llExtraPowder.visibility = View.VISIBLE
                 llCreamFoam.visibility = View.VISIBLE
             }
 
@@ -268,7 +268,7 @@ class order_details : AppCompatActivity() {
                 // Set Selected Add Ons
                 val addOnsList = mutableListOf<String>()
                 if (!itemIsPastry) {
-                    if (cbExtraMatcha.isChecked) addOnsList.add("Extra Matcha")
+                    if (cbExtraPowder.isChecked) addOnsList.add("Extra Powder")
                     if (cbCreamFoam.isChecked) addOnsList.add("Cream Foam")
                 }
 
@@ -308,8 +308,8 @@ class order_details : AppCompatActivity() {
         if (rbLarge.isChecked) {
             unitPrice += OptionPricesConfig.SIZE_LARGE_EXTRA
         }
-        if (cbExtraMatcha.isChecked) {
-            unitPrice += OptionPricesConfig.ADDON_EXTRA_MATCHA_PRICE
+        if (cbExtraPowder.isChecked) {
+            unitPrice += OptionPricesConfig.ADDON_EXTRA_POWDER_PRICE
         }
         if (cbCreamFoam.isChecked) {
             unitPrice += OptionPricesConfig.ADDON_CREAM_FOAM_PRICE
