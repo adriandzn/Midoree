@@ -45,26 +45,33 @@
         android:layout_marginBottom="10dp"
         android:background="#FFFFFF" />
 
-    <!-- No Orders Message -->
-    <TextView
-        android:id="@+id/tvNoOrders"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:paddingHorizontal="20dp"
-        android:paddingVertical="12dp"
-        android:text="You have no past orders."
-        android:textColor="#FFFFFF"
-        android:textSize="15sp"
-        android:visibility="gone" />
-
-    <!-- Order History RecyclerView -->
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/recyclerViewOrderHistory"
+    <!-- Content Area (fills remaining space above bottom nav) -->
+    <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1"
-        android:paddingBottom="20dp"
-        android:clipToPadding="false" />
+        android:layout_weight="1">
+
+        <!-- No Orders Message -->
+        <TextView
+            android:id="@+id/tvNoOrders"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingHorizontal="20dp"
+            android:paddingVertical="12dp"
+            android:text="You have no past orders."
+            android:textColor="#FFFFFF"
+            android:textSize="15sp"
+            android:visibility="gone" />
+
+        <!-- Order History RecyclerView -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerViewOrderHistory"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:paddingBottom="20dp"
+            android:clipToPadding="false" />
+
+    </FrameLayout>
 
     <!-- Fixed Bottom Navigation -->
     <com.google.android.material.bottomnavigation.BottomNavigationView
