@@ -59,9 +59,9 @@ class order_details : AppCompatActivity() {
     private lateinit var btnPlus: Button
     private lateinit var tvQuantityCount: TextView
 
-    // Add to Bag
+    // Add to Cart
     private lateinit var tvProductPriceOD: TextView
-    private lateinit var btnAddBagMenu: Button
+    private lateinit var btnAddCartMenu: Button
 
     // Menu Item
     private var currentMenuItem: MenuItem? = null
@@ -123,7 +123,7 @@ class order_details : AppCompatActivity() {
         val tvCreamFoamPrice = findViewById<TextView>(R.id.tvCreamFoamPrice)
 
         tvProductPriceOD = findViewById(R.id.tvProductPriceOD)
-        btnAddBagMenu = findViewById(R.id.btnAddBagMenu)
+        btnAddCartMenu = findViewById(R.id.btnAddCartMenu)
 
 
         // Automatically update price display depending on OptionPricesConfig
@@ -239,8 +239,8 @@ class order_details : AppCompatActivity() {
 
             updateCalculatedPrice()
 
-            // Add to Bag
-            btnAddBagMenu.setOnClickListener {
+            // Add to Cart
+            btnAddCartMenu.setOnClickListener {
                 // Set Unit Price Depending on Chosen Options
                 val unitPrice = if (itemIsPastry) menuItem.basePrice else calculateUnitPrice(menuItem.basePrice)
 
@@ -288,7 +288,7 @@ class order_details : AppCompatActivity() {
                 // Store the CartItem to the CartManager (which stores all CartItems)
                 CartManager.addItem(cartItem)
 
-                Toast.makeText(this, "Added ${menuItem.foodName} to bag!", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, "Added ${menuItem.foodName} to cart!", Toast.LENGTH_SHORT).show()
                 finish()
             }
         }
@@ -318,7 +318,7 @@ class order_details : AppCompatActivity() {
     }
 
 
-    // Displays calculated price on the add to bag button
+    // Displays calculated price on the add to cart button
     private fun updateCalculatedPrice() {
         val menuItem = currentMenuItem ?: return
         val itemIsPastry = isPastry(menuItem)
@@ -326,7 +326,7 @@ class order_details : AppCompatActivity() {
         val unitPrice = if (itemIsPastry) menuItem.basePrice else calculateUnitPrice(menuItem.basePrice)
         val totalPrice = unitPrice * quantity
         val priceStr = formatPrice(totalPrice)
-        btnAddBagMenu.text = "Add to Bag · $priceStr"
+        btnAddCartMenu.text = "Add to Cart · $priceStr"
     }
 
 

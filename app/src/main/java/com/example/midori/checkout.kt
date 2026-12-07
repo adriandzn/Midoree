@@ -91,9 +91,9 @@ class checkout : AppCompatActivity() {
             // Retrieve cart items
             val items = CartManager.getItems()
 
-            // Check if bag is empty
+            // Check if cart is empty
             if (items.isEmpty()) {
-                Toast.makeText(this, "Your bag is empty!", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, "Your cart is empty!", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
 
